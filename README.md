@@ -5,14 +5,16 @@
 ## ファイル
 - `index.html` … 本体。CSS・JSをインラインで持つ単一ファイル（外部CDNなし・オフラインで動く）
 - `sheets/` … Classroomに添付されていた範囲表PDFを1ページずつWebP画像にしたもの（幅1240px・合計約1MB）
-- `preview-mobile.png` … iPhone幅 390×844 のプレビュー（トップ画面）
+- `preview-mobile.png` … iPhone幅 390×844 のプレビュー（トップ画面・ライト）
+- `shot-scrolled.png` … スクロールして上部の固定バー（コンパクトタイトル）が出た状態
 - `shot-timeline-full.png` / `shot-timeline-top.png` … タイムライン全体・上部
-- `shot-day1204.png` / `shot-day1208.png` … 12/4・12/8の提出物カード
-- `shot-detail-sheet.png` / `shot-detail-sheet2.png` … 「範囲・資料を見る」の詳細シート（資料画像の表示）
+- `shot-day1204.png` / `shot-day1208.png` … 12/4・12/8の提出物の行
+- `shot-detail-sheet.png` / `shot-detail-sheet2.png` … 行をタップして開く詳細シート（資料画像の表示）
 - `shot-lightbox.png` … 資料の拡大表示（ライトボックス）
 - `shot-schedule.png` / `shot-slot-sheet.png` … 考査時間割タブ・科目から開いた範囲表
 - `shot-more.png` / `shot-more-full.png` … 参考タブ（配布資料一覧・小テスト・締切済み・リセット）
 - `shot-dark.png` / `shot-dark-detail.png` … ダークモード
+- `tools/test_site.py` … ローカル配信＋390×844 Chromium で全機能を検証し、上の画像を撮り直すスクリプト
 
 ## 中身のデータ
 `index.html` の JS 冒頭にまとまっています。追記・修正はここだけ触れば済みます。
@@ -24,12 +26,22 @@
 科目カラー：英語=青、数学=紫、理科=緑、国語=臙脂、地歴公民=琥珀、保体=薔薇、その他=灰青。
 ライト／ダークは `prefers-color-scheme` で切り替わります。
 
-## デザイン（iOS Liquid Glass / iOS 26 風）
-Apple HIG の Liquid Glass を3層で構成しています。
-- 背景レイヤー：`.ambient` に固定のアンビエントグラデーション（ライト＝淡いスカイブルー→ラベンダー→ミント、ダーク＝ミッドナイトブルー→インディゴ）。3つの光の玉がゆっくり漂います（`prefers-reduced-motion` で停止）。
-- 機能レイヤー：画面下のタブバーは左右に余白のあるフローティング・ピル型ガラスドック（`env(safe-area-inset-bottom)` 対応、選択ピルは `.tab-glider` がスプリングで移動）。詳細シートは半透明ガラス＋背景ブラー＋グラブバー、ライトボックスは暗いガラス。フィルタピル・ボタンもガラス。
-- コンテンツレイヤー：カードは半透明フロスト（`backdrop-filter: blur(18px) saturate(180%)`）＋白のヘアライン縁＋上辺のスペキュラハイライトで、可読性優先。
-- 動き：`cubic-bezier(.22,1,.36,1)` のスプリング、タップ時 `scale(.985〜.94)` の沈み込み。`viewport-fit=cover` / `apple-mobile-web-app-status-bar-style=black-translucent` 設定済み。
+## デザイン（iOS 標準 / Human Interface Guidelines）
+Apple 純正アプリ（リマインダー・カレンダー・設定）に寄せた、装飾を削った HIG 準拠の UI です。グラデーション背景・光るガラス・進捗リング・カラフルな左ボーダー・大きな青いボタンは使っていません。
+- **カラー**：iOS のシステムカラーをそのまま。ライト `--bg:#F2F2F7`（systemGroupedBackground）/ グループ `#FFFFFF` / セパレータ `rgba(60,60,67,.18)` の 0.5px / アクセント `#007AFF`。ダークは `#000000` / `#1C1C1E` / `rgba(84,84,88,.65)` / `#0A84FF`。影・グラデーションは 0。
+- **ナビゲーションバー**：上に 44px の半透明バー（`backdrop-filter: saturate(180%) blur(20px)`）。スクロールするとコンパクトタイトルと「0/21」が現れ、0.5px の下線が付きます。その下が Large Title（34px Bold）＋「12/3 – 12/9 · あと4日」。
+- **リスト**：日付ごとの 13px グレーのセクションヘッダ＋1つの白い角丸グループ（`border-radius:12px`）。行はリマインダー風で、左に 22px の丸チェック（未完了は細いリング、完了で `#007AFF` 塗り＋白チェック）、中央にタイトル 17px・サブ 13px（`8:30 · 英語 · ロイロ`）・注意はオレンジの 13px テキスト（箱なし）、右に資料アイコンと枚数＋シェブロン。行のどこをタップしても詳細シートが開きます（チェックだけは独立）。
+- **絞り込み**：UISegmentedControl（角丸 9px・`rgba(118,118,128,.12)` のトラックに白いサム）。すべて／未完了／資料／ロイロ／紙／その他。
+- **タブバー**：画面下端に密着する UITabBar（幅 100%・上辺 0.5px・半透明・アクティブは `#007AFF` のアイコンと 10px ラベル・`env(safe-area-inset-bottom)` 対応）。
+- **詳細シート**：`#F2F2F7` 背景の標準モーダルシート。グラブバー＋タイトル＋右上「完了」、中はインセットグループドリストで「詳細・注意点」と「Classroomの資料」。資料画像はタップでライトボックス拡大。
+- **動き**：シートは `cubic-bezier(.32,.72,0,1)` の 0.34s で下から。`prefers-reduced-motion` で停止。
+
+## 検証と撮り直し
+```
+LD_LIBRARY_PATH=/workspace/scratch/chlibs/usr/lib/x86_64-linux-gnu TMPDIR=/workspace/scratch \
+  FONTCONFIG_FILE=/workspace/scratch/fonts.conf python3 tools/test_site.py
+```
+チェック保存（localStorage `exam-checklist-2026-2b-v1` に保存→再読込後も保持）、絞り込み件数、行タップの詳細シート、提出物19件ぶんの資料画像の読み込み、時間割タブ、参考タブ、ライト／ダークの横スクロールなし、コンソールエラー0・外部リクエスト0 を確認し、上の png を撮り直します（`external_requests` が空であることも検査）。
 
 ## 資料（sheets/）の対応
 | 画像 | 元のPDF | 紐づけた提出物・時間割 |
@@ -57,13 +69,14 @@ Apple HIG の Liquid Glass を3層で構成しています。
 - Classroom：11/28以降の新規投稿は0件。最新は11/27（年次の投票再掲、公共⑦のp123訂正、化学前③の補習案内）
 - 地理の振り返りフォームは範囲表にも「12月20日(日)23時59分まで」と記載あり
 
-## 動作確認（390×844 / Chromium）
-- タイムライン23枚・日付見出し9つ、絞り込み（すべて23／未完了21／資料あり19／ロイロ9／紙9／その他5）
-- チェックのlocalStorage保存と再読み込み後の復元（1/21表示）
-- 詳細シート：範囲の箇条書き・注意・資料画像。全19件の資料画像が `complete && naturalWidth > 0`
-- 時間割タブ：5日・15コマ・科目からの範囲表ボタン12個。参考タブ：資料12件＋パネル5つ、サムネイル全読み込み
+## 動作確認（390×844 / Chromium、2026-11-29 再検証）
+- タイムライン23項目（うち情報3）＋「次の締切」1行、日付見出し9つ。絞り込み：すべて23／未完了21／資料あり19／ロイロ9／紙9／その他5
+- チェックは `localStorage` の `exam-checklist-2026-2b-v1` に保存され、再読み込み後も保持（1/21表示、チェックは `#007AFF` 塗り＋白チェック）
+- 行をタップで詳細シート：「詳細・注意点」＋「Classroomの資料」。19件ぶんの資料画像がすべて `complete && naturalWidth > 0`（不正0）、ライトボックスも開く
+- 時間割タブ：5日・15コマ（タップで開くコマ12）・時程6行。参考タブ：資料12件＋セクション5つ、サムネイル全読み込み
 - コンソールエラー0・JS例外0・リクエスト失敗0・外部リクエスト0、横スクロールなし（ライト／ダーク両方）
-- ガラス表現：`.card` blur(18px)／`.chip` blur(20px)／`.tabbar` blur(30px)／`.sheet` blur(36px)／`.topbar` blur(26px)、スプリング `cubic-bezier(.22,1,.36,1)`、タブの選択ピルが1/3幅ぶん移動（0→107px）
+- 装飾の残り：グラデーション0・影0・`.ambient`／`.ring`／`.card` 0。上部バーは `sticky` で、スクロール時にコンパクトタイトルと 0.5px 下線が出る
+- 指定値：Large Title 34px/700、グループ角丸12px、行の 0.5px ヘアライン `rgba(60,60,67,.18)`、チェック22px円、セグメント角丸9px（トラック `rgba(118,118,128,.12)`）、タブバーは幅390pxで下端固定
 
 ## 公開
 GitHub Pages：https://porunnga1234.github.io/exam-checklist/
@@ -71,5 +84,5 @@ GitHub Pages：https://porunnga1234.github.io/exam-checklist/
 
 ## 更新のしかた
 - `tools/make_sheets.py` … `downloads/` のPDFから `sheets/*.webp` を作り直す（PyMuPDF＋Pillow。A4→幅1240px・WebP品質82）
-- `tools/test_site.py` … フォルダをローカル配信して 390×844 で検証・スクリーンショット撮影（PlaywrightのChromium。`LD_LIBRARY_PATH` にChromium用ライブラリ、`TMPDIR` に十分な空きのある場所を指定して実行）
+- `tools/test_site.py` … フォルダをローカル配信して 390×844 で検証・スクリーンショット撮影（PlaywrightのChromium。`LD_LIBRARY_PATH` にChromium用ライブラリ、`TMPDIR` に十分な空きのある場所を指定して実行。この環境は fontconfig の既定設定が無く欧文がセリフに落ちるので、`FONTCONFIG_FILE=/workspace/scratch/fonts.conf` を付けると撮影が端末の見た目に近づく）
 - 反映：`study/exam-checklist/` の `index.html`・`README.md`・`*.png`・`sheets/` を `build/exam-checklist-deploy/` にコピーして commit → push
