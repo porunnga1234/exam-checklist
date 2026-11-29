@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b1220" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>後期第Ⅱ中間考査 提出物タイムライン</title>
+<style>
+  :root{
+    --bg:#f4f5f7;
+    --card:#ffffff;
+    --card2:#fafbfc;
+    --text:#16181d;
+    --muted:#67707e;
+    --line:#e3e6ea;
+    --accent:#2563eb;
+    --accent-soft:#e8effd;
+    --ok:#0f9d68;
+    --ok-soft:#e7f7f0;
+    --warn:#b45309;
+    --warn-soft:#fff5e8;
+    --danger:#c8322b;
+    --danger-soft:#fdeceb;
+    --shadow:0 1px 2px rgba(16,24,40,.06),0 1px 3px rgba(16,24,40,.04);
+    --radius:16px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0b1220;
+      --card:#151d2b;
+      --card2:#1a2332;
+      --text:#e8ecf3;
+      --muted:#98a3b3;
+      --line:#26313f;
+      --accent:#6ea2ff;
+      --accent-soft:#1b2b45;
+      --ok:#3ddc9a;
+      --ok-soft:#12291f;
+      --warn:#f0b264;
+      --warn-soft:#2b2317;
+      --danger:#ff8b83;
+      --danger-soft:#2e1a19;
+      --shadow:none;
+    }
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic","Noto Sans JP","Segoe UI",sans-serif;
+    font-size:15px;
+    line-height:1.55;
+    -webkit-text-size-adjust:100%;
+    padding-bottom:calc(72px + env(safe-area-inset-bottom));
+  }
+  h1,h2,h3,p,ul{margin:0}
+  ul{padding:0;list-style:none}
+
+  /* ---------- header ---------- */
+  .topbar{
+    position:sticky;top:0;z-index:20;
+    background:color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter:saturate(160%) blur(12px);
+    -webkit-backdrop-filter:saturate(160%) blur(12px);
+    border-bottom:1px solid var(--line);
+    padding:calc(10px + env(safe-area-inset-top)) 16px 10px;
+  }
+  .topbar .eyebrow{font-size:11px;letter-spacing:.08em;color:var(--muted);font-weight:600}
+  .topbar h1{font-size:17px;line-height:1.35;font-weight:700;margin-top:2px}
+  .progress-wrap{margin-top:10px}
+  .progress-meta{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:12px;color:var(--muted)}
+  .progress-meta b{font-size:16px;color:var(--text);font-variant-numeric:tabular-nums}
+  .bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:6px}
+  .bar>span{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#2563eb,#22c55e);transition:width .25s ease}
+  @media (prefers-color-scheme: dark){ .bar>span{background:linear-gradient(90deg,#5b8cff,#34d399)} }
+
+  /* ---------- next due ---------- */
+  .next{
+    margin:14px 16px 0;padding:12px 14px;border-radius:14px;
+    background:var(--accent-soft);border:1px solid color-mix(in srgb, var(--accent) 24%, transparent);
+    display:flex;gap:10px;align-items:flex-start;
+  }
+  .next .dot{width:8px;height:8px;border-radius:99px;background:var(--accent);margin-top:7px;flex:none}
+  .next .lbl{font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--accent)}
+  .next .nm{font-size:14px;font-weight:600;margin-top:1px}
+  .next .tm{font-size:12px;color:var(--muted);margin-top:2px}
+
+  /* ---------- filters ---------- */
+  .filters{
+    display:flex;gap:8px;overflow-x:auto;padding:12px 16px 4px;
+    scrollbar-width:none;-webkit-overflow-scrolling:touch;
+  }
+  .filters::-webkit-scrollbar{display:none}
+  .chip{
+    flex:none;border:1px solid var(--line);background:var(--card);color:var(--muted);
+    font:inherit;font-size:13px;font-weight:600;padding:8px 14px;border-radius:99px;
+    min-height:38px;cursor:pointer;
+  }
+  .chip[aria-pressed="true"]{background:var(--text);border-color:var(--text);color:var(--bg)}
+  .chip .n{font-variant-numeric:tabular-nums;opacity:.75;margin-left:4px}
+
+  /* ---------- timeline ---------- */
+  main{padding:0 16px}
+  .day{margin-top:18px}
+  .day-h{display:flex;align-items:center;gap:8px;padding:0 2px 8px}
+  .day-h .d{font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}
+  .day-h .w{font-size:12px;color:var(--muted)}
+  .rel{
+    font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;
+    background:var(--accent);color:#fff;
+  }
+  .rel.past{background:var(--line);color:var(--muted)}
+  .day-note{
+    margin:0 2px 10px;font-size:12px;color:var(--muted);
+    background:var(--card2);border:1px dashed var(--line);border-radius:10px;padding:8px 10px;
+  }
+  .day-note b{color:var(--text);font-weight:600}
+
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:12px 14px 13px;margin-bottom:10px;
+    display:grid;grid-template-columns:44px 1fr;column-gap:6px;
+  }
+  .card .tick{display:flex;align-items:flex-start;justify-content:center;padding-top:2px;min-height:44px}
+  .card input[type=checkbox]{
+    appearance:none;-webkit-appearance:none;width:26px;height:26px;margin:0;
+    border:2px solid var(--line);border-radius:9px;background:var(--card);
+    position:relative;cursor:pointer;transition:background .15s,border-color .15s;
+  }
+  .card input[type=checkbox]:checked{background:var(--ok);border-color:var(--ok)}
+  .card input[type=checkbox]:checked::after{
+    content:"";position:absolute;left:8px;top:3.5px;width:6px;height:12px;
+    border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(42deg);
+  }
+  .card.no-check{grid-template-columns:1fr}
+  .card.no-check .body{padding-left:2px}
+
+  .row1{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:4px}
+  .pill{
+    font-size:11px;font-weight:700;padding:3px 8px;border-radius:99px;
+    background:var(--accent-soft);color:var(--accent);white-space:nowrap;
+  }
+  .pill.method{background:var(--card2);color:var(--muted);border:1px solid var(--line)}
+  .pill.done-badge{background:var(--ok-soft);color:var(--ok)}
+  .pill.closed{background:var(--danger-soft);color:var(--danger)}
+  .time{
+    margin-left:auto;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;
+    color:var(--text);white-space:nowrap;
+  }
+  .time small{font-weight:600;color:var(--muted);font-size:11px;margin-left:2px}
+  .card h3{font-size:15px;line-height:1.4;font-weight:700;letter-spacing:.01em}
+  .card.done h3{color:var(--muted);text-decoration:line-through;text-decoration-thickness:1px}
+  .card .detail{margin-top:6px;font-size:12.5px;color:var(--muted);line-height:1.6}
+  .card .detail li{position:relative;padding-left:11px}
+  .card .detail li+li{margin-top:3px}
+  .card .detail li::before{content:"";position:absolute;left:2px;top:8px;width:4px;height:4px;border-radius:99px;background:var(--line)}
+  .warn{
+    margin-top:8px;background:var(--warn-soft);border:1px solid color-mix(in srgb, var(--warn) 26%, transparent);
+    color:var(--warn);border-radius:10px;padding:8px 10px;font-size:12px;line-height:1.55;
+  }
+  .warn b{font-weight:700}
+  .card.info{background:var(--card2);border-style:dashed;box-shadow:none}
+  .link{
+    display:inline-block;margin-top:8px;font-size:12.5px;font-weight:600;color:var(--accent);
+    text-decoration:none;border-bottom:1px solid color-mix(in srgb, var(--accent) 40%, transparent);
+    padding-bottom:1px;word-break:break-all;
+  }
+  .empty{color:var(--muted);font-size:13px;text-align:center;padding:28px 12px}
+
+  /* ---------- schedule ---------- */
+  .sched-day{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);margin-top:12px;overflow:hidden;
+  }
+  .sched-day>.hd{
+    display:flex;align-items:baseline;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line);
+    background:var(--card2);
+  }
+  .sched-day>.hd .d{font-weight:700;font-size:15px}
+  .sched-day>.hd .w{font-size:12px;color:var(--muted)}
+  .sched-day>.hd .badge{margin-left:auto;font-size:11px;font-weight:700;color:var(--accent);background:var(--accent-soft);padding:3px 8px;border-radius:99px;white-space:nowrap}
+  .slot{display:grid;grid-template-columns:46px 1fr auto;gap:8px;align-items:center;padding:11px 14px;border-top:1px solid var(--line)}
+  .slot:first-of-type{border-top:none}
+  .slot .p{font-size:12px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+  .slot .s{font-size:14px;font-weight:600}
+  .slot .s small{display:block;font-size:11px;font-weight:500;color:var(--muted)}
+  .slot .r{font-size:11px;font-weight:700;padding:3px 8px;border-radius:8px;background:var(--accent-soft);color:var(--accent);white-space:nowrap}
+  .slot.empty-slot .s{color:var(--muted);font-weight:500}
+  .slot .r.wait{background:var(--card2);color:var(--muted);border:1px solid var(--line)}
+  .sched-foot{padding:10px 14px 12px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);background:var(--card2)}
+  .sched-foot b{color:var(--warn)}
+  .times{
+    margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:12px 14px;box-shadow:var(--shadow);
+  }
+  .times h2{font-size:13px;font-weight:700;margin-bottom:8px}
+  .times .grid{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .times .grid b{color:var(--text);font-weight:600}
+
+  /* ---------- more ---------- */
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px;margin-top:12px;box-shadow:var(--shadow)}
+  .panel h2{font-size:14px;font-weight:700;margin-bottom:8px}
+  .panel ul.plain li{padding:8px 0;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+  .panel ul.plain li:first-child{border-top:none}
+  .panel ul.plain b{display:block;color:var(--text);font-size:13.5px;font-weight:600}
+  .panel ul.plain .hl{font-style:normal;font-weight:700;color:var(--accent)}
+  .meta{font-size:11.5px;color:var(--muted);line-height:1.7}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);
+    background:var(--card);color:var(--text);font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;
+  }
+  .btn.danger{color:var(--danger);border-color:color-mix(in srgb, var(--danger) 35%, transparent)}
+
+  /* ---------- tabbar ---------- */
+  .tabbar{
+    position:fixed;left:0;right:0;bottom:0;z-index:30;
+    display:grid;grid-template-columns:repeat(3,1fr);
+    background:color-mix(in srgb, var(--card) 92%, transparent);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border-top:1px solid var(--line);
+    padding-bottom:env(safe-area-inset-bottom);
+  }
+  .tabbar button{
+    border:0;background:none;font:inherit;color:var(--muted);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+    min-height:58px;padding:6px 0 8px;font-size:11px;font-weight:600;cursor:pointer;
+  }
+  .tabbar button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .tabbar button[aria-selected="true"]{color:var(--accent)}
+  [hidden]{display:none !important}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="eyebrow">2年 後期第Ⅱ中間考査 12/3–12/9</div>
+  <h1>提出物タイムライン</h1>
+  <div class="progress-wrap">
+    <div class="progress-meta">
+      <span>提出の進み具合</span>
+      <span><b id="pc">0</b> / <span id="pt">0</span> 件</span>
+    </div>
+    <div class="bar"><span id="pbar"></span></div>
+  </div>
+</header>
+
+<section id="view-timeline">
+  <div class="next" id="next"></div>
+  <div class="filters" id="filters">
+    <button class="chip" data-f="all" aria-pressed="true">すべて <span class="n" id="n-all"></span></button>
+    <button class="chip" data-f="todo" aria-pressed="false">未完了 <span class="n" id="n-todo"></span></button>
+    <button class="chip" data-f="loilo" aria-pressed="false">ロイロ</button>
+    <button class="chip" data-f="paper" aria-pressed="false">紙・ノート</button>
+    <button class="chip" data-f="other" aria-pressed="false">Forms・その他</button>
+  </div>
+  <main id="timeline"></main>
+</section>
+
+<section id="view-schedule" hidden>
+  <main id="schedule"></main>
+</section>
+
+<section id="view-more" hidden>
+  <main>
+    <div class="panel">
+      <h2>小テスト・授業内テスト</h2>
+      <ul class="plain">
+        <li><b>11/30(月) Scramble 第16回（時制・受動態・助動詞）</b>英語の授業内</li>
+        <li><b>11/30(月) 地理総合 第4回小テスト</b>アングロアメリカ・ラテンアメリカの地形・国・都市から20問。11/27→<em class="hl">11/30の公共の授業内</em>に変更</li>
+        <li><b>12月3週目 古典探究 文法・句形テスト第6回</b>古文:助詞／漢文:用字②(5〜9)。授業内10分</li>
+      </ul>
+    </div>
+
+    <div class="panel">
+      <h2>週末課題・長期のもの</h2>
+      <ul class="plain">
+        <li><b>古典探究 週末課題（学習ノート＋目標設定シート）</b>12/14・12/21・1/12・1/18・1/25・2/1・2/8・3/8・3/17</li>
+        <li><b>論表Ⅱ ロイロ</b>7件とも12/8(火)8:30で一区切り。試験直しは考査後にWORKBOOK・FINAL DRAFTで提出</li>
+      </ul>
+    </div>
+
+    <div class="panel">
+      <h2>締切が過ぎたもの（参考）</h2>
+      <ul class="plain">
+        <li><b>2保健③「食品の安全性と健康」提出プリント</b>11/27 18:43 締切 — 締切時点で未提出（クラス全員未提出のまま）。今から出せるかは担当の先生に確認</li>
+        <li><b>総合探究 志望理由書・自己PRプレテスト</b>11/26 総探の授業時 — 提出状況は未確認</li>
+        <li><b>長文精構 Part 1-7</b>11/24 8:30 締切</li>
+      </ul>
+    </div>
+
+    <div class="panel">
+      <h2>この画面について</h2>
+      <p class="meta">
+        最終確認: 2026/11/29 16:30 時点のロイロノートと Google Classroom の表示。<br>
+        チェックはこの端末のブラウザに自動保存されます（通信なしで動きます）。<br>
+        提出状況は変わることがあるので、出す前にロイロの提出箱で最終確認を。<br>
+        個人情報（氏名・番号・メール）は載せていません。
+      </p>
+      <div style="display:flex;gap:10px;margin-top:12px">
+        <button class="btn danger" id="reset">チェックをすべて外す</button>
+      </div>
+    </div>
+  </main>
+</section>
+
+<nav class="tabbar" role="tablist">
+  <button role="tab" data-tab="timeline" aria-selected="true">
+    <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h7"/><circle cx="19" cy="17" r="3"/></svg>
+    提出物
+  </button>
+  <button role="tab" data-tab="schedule" aria-selected="false">
+    <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>
+    時間割
+  </button>
+  <button role="tab" data-tab="more" aria-selected="false">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.6v.2"/></svg>
+    参考
+  </button>
+</nav>
+
+<script>
+(function(){
+  "use strict";
+
+  var STORE_KEY = "exam-checklist-2026-2b-v1";
+
+  /* ---------- データ ---------- */
+  var DAYS = [
+    {date:"2026-11-30", label:"11/30", wd:"月", rel:"明日",
+     note:"<b>小テスト</b> Scramble第16回（時制・受動態・助動詞）／地理総合 第4回（公共の授業内）。ロイロの締切が授業の時限ごとに細かく切られています。"},
+    {date:"2026-12-01", label:"12/1", wd:"火", note:null},
+    {date:"2026-12-02", label:"12/2", wd:"水", note:"物理基礎の<b>テスト前最後の授業</b>。ファイル提出はこの日。"},
+    {date:"2026-12-03", label:"12/3", wd:"木", exam:true,
+     note:"<b>考査1日目</b> 英コミュⅡ⑦（2-6）→ 数学C（2-6）→ 物理基礎(理)（2-1）。英語の提出物一式を持参。"},
+    {date:"2026-12-04", label:"12/4", wd:"金", exam:true,
+     note:"<b>考査2日目</b> 公共⑦（2-6）→ 2保健③（2-7）→ 3限は履修なし（待機: C棟2階 学習室）。"},
+    {date:"2026-12-07", label:"12/7", wd:"月", exam:true,
+     note:"<b>考査3日目</b> 古典探究（2-3）→ 数学Ⅱ（2-6）→ 地理総合（2-2）。4限は化学の考査前日補習（希望者）。"},
+    {date:"2026-12-08", label:"12/8", wd:"火", exam:true,
+     note:"<b>考査4日目</b> 論理・表現Ⅱ（2-1）→ 化学前半（2-3）→ 3限は履修なし。化学のノートは考査の解散後すぐ。"},
+    {date:"2026-12-09", label:"12/9", wd:"水", exam:true,
+     note:"<b>考査5日目</b> 文学国語（2-2）→ 数学B（2-6）→ 3限 人権・性教育講演会。"},
+    {date:"2026-12-20", label:"12/20", wd:"日", note:null}
+  ];
+
+  var ITEMS = [
+    /* 11/30 */
+    {id:"eng-long-part1-8", date:"2026-11-30", time:"8:30", subject:"英語", method:"loilo",
+     title:"長文精構 Part 1 〜 8",
+     detail:["ロイロ「48回生英語2年」の提出箱へ","Part1-9は12/14 8:30、Part1-10は12/21 8:30"],
+     warn:"朝8:30締切。登校前（前日夜）に仕上げる前提で。"},
+    {id:"eng-note-l6p3", date:"2026-11-30", time:"11:39", subject:"英ComⅡ⑦", method:"loilo",
+     title:"学習ノート L6 Part3",
+     detail:["ロイロ「英ComⅡ⑦」の提出箱へ"]},
+    {id:"eng-note-l7p2", date:"2026-11-30", time:"11:41", subject:"英ComⅡ⑦", method:"loilo",
+     title:"学習ノート L7 Part2",
+     detail:["ロイロ「英ComⅡ⑦」の提出箱へ"]},
+    {id:"eng-note-l6p4", date:"2026-11-30", time:"11:48", subject:"英ComⅡ⑦", method:"loilo",
+     title:"学習ノート L6 part4・L7 part1",
+     detail:["1つの提出箱にまとめて"]},
+    {id:"eng-ce-u2-7", date:"2026-11-30", time:"14:02", subject:"英ComⅡ⑦", method:"loilo",
+     title:"Cutting Edge U2-7（p26〜29）",
+     detail:["解答をロイロで提出"]},
+    {id:"eng-ce-u2-6", date:"2026-11-30", time:"14:11", subject:"英ComⅡ⑦", method:"loilo",
+     title:"Cutting Edge U2-6（p22〜25）",
+     detail:["解答をロイロで提出"]},
+    {id:"sci-abstract", date:"2026-11-30", time:"17:36", subject:"科学•技術（数物化）②", method:"loilo",
+     title:"研究要旨 PDF",
+     detail:["総合探究の研究要旨をPDFにしてロイロへ","提出箱の表記は「11月30日(月)17:00まで」、実際の締切表示は17:36"],
+     warn:"TimeTreeには未登録だったもの。締切が一番見落としやすい。"},
+    {id:"pe-selfeval", date:"2026-11-30", time:"要確認", subject:"2体育③", method:"other",
+     title:"自己評価シート（男子バドミントン選択者）",
+     detail:["Classroom（11/4）の案内は「期限11月30日（金）」","ロイロの「２体育③男子バドミントン」の提出箱は締切が11/13(金)で閉じている"],
+     warn:"提出口が見つからないままです。11/30の体育の授業で先生に提出先を確認（クラス参加コード 52435）。"},
+    {id:"vote-50th", date:"2026-11-30", time:"23:59", subject:"年次", method:"other",
+     title:"創立50周年 キャラクター＆ロゴ投票",
+     detail:["キャラクター1作品・記念ロゴ1作品を選んで投票（1人1回）","学校アカウントでログインしてFormsから"],
+     link:{href:"https://forms.gle/5fWVqCY7GgfUvScs7", text:"投票フォームを開く（11/27 再掲のフォーム）"}},
+
+    /* 12/1 */
+    {id:"eng-note-l6p2", date:"2026-12-01", time:"11:41", subject:"英ComⅡ⑦", method:"loilo",
+     title:"学習ノート L6 Part2",
+     detail:["ロイロ「英ComⅡ⑦」の提出箱へ"]},
+
+    /* 12/2 */
+    {id:"phys-file", date:"2026-12-02", time:"授業中", subject:"物理基礎(理)①", method:"paper",
+     title:"授業プリント＋自学15問",
+     detail:["A4フラットファイルに指定どおりに綴じる","範囲: 円・単振動・万有引力（リードα 第8〜10章）","テスト前最後の授業中に提出"]},
+
+    /* 12/3 */
+    {id:"eng-set", date:"2026-12-03", time:"考査時", subject:"英ComⅡ⑦", method:"paper",
+     title:"英語 提出物一式",
+     detail:["学習ノート・語彙ノート・Advanced Exercises","Reading Core 3 第11〜14回（pp.26-33）／Keys to listeningⅡ L11〜14（pp.22-29・54-57）","提出方法は担当者の指示に従う"]},
+
+    /* 12/4 */
+    {id:"pub-note", date:"2026-12-04", time:"考査当日", subject:"公共⑦", method:"paper",
+     title:"授業ノート",
+     detail:["38・39・40・41・44・47・48 の該当ページ","配布プリントも一緒に","提出方法は担当者の指示"]},
+    {id:"pub-task4", date:"2026-12-04", time:"考査当日", subject:"公共⑦", method:"paper",
+     title:"後期課題④（ワーク）",
+     detail:["p111・114〜115・118・120・124〜127","p123は訂正で提出物から外れた（11/27）","p124〜127は範囲なので忘れずに"],
+     warn:"11/27の訂正連絡でp123が除外。以前の一覧のまま出さないように。"},
+    {id:"health-submit", date:"2026-12-04", time:"考査当日", subject:"2保健③", method:"paper",
+     title:"保健の提出物",
+     detail:["各クラスの担当者の指示を確認","11/27の「食品の安全性と健康」プリントは別件（締切済み）"]},
+    {id:"sys-control", date:"2026-12-04", time:"申込締切", subject:"年次", method:"other", info:true,
+     title:"システム制御講演会 申込（12/16開催）",
+     detail:["12/16(水) 16:00〜17:00・A棟1階会議室","定員30名（超過時は物理基礎選択者優先）","希望するなら早めに申込"]},
+
+    /* 12/7 */
+    {id:"geo-winner", date:"2026-12-07", time:"3限終了後", subject:"地理総合②", method:"paper",
+     title:"ウィニングコンパス リピートノート",
+     detail:["⑤農林水産業: ポイント整理 p42・43＋前回未着手の演習問題すべて","⑥鉱工業: ポイント整理1の②＋演習問題 問2・6・7","テスト終了後に提出"]},
+    {id:"chem-course", date:"2026-12-07", time:"4限", subject:"化学前③", method:"other", info:true,
+     title:"化学 考査前日補習（希望者）",
+     detail:["12/7(月) 4限 11:55〜12:45・60点目標","先着30名程度・場所は決定次第連絡","申し込むなら早めに"],
+     link:{href:"https://forms.gle/4pHgVdT7GZJgrZXo6", text:"補習の申込フォーム"}},
+
+    /* 12/8 */
+    {id:"chem-notebook", date:"2026-12-08", time:"考査終了後すぐ", subject:"化学前③", method:"paper",
+     title:"問題集ノート",
+     detail:["P173〜175 例題すべて／P176〜178 問題すべて（問273は除く）","P180 問283・284／P181 問286〜288","P185〜186 例題すべて／P187〜188 問題すべて","解き方と筆算の跡も残す（評価対象）"],
+     warn:"試験終了・解散後すぐ、B棟1階 化学講義室前。休み時間に取りに戻る余裕はなし。"},
+    {id:"ronpyo-loilo", date:"2026-12-08", time:"8:30", subject:"論表Ⅱ②", method:"loilo",
+     title:"ロイロ 7件（Ace・FINAL）",
+     detail:["Ace BuildUp3／Ace7-1／Ace7-2／Ace8","FINAL6／FINAL7／FINAL8","7つとも同じ締切（12/8 8:30）"],
+     warn:"朝8:30締切。1限の論理・表現Ⅱの前までに。"},
+    {id:"ronpyo-paper", date:"2026-12-08", time:"考査後", subject:"論表Ⅱ②", method:"paper",
+     title:"WORKBOOK＋FINAL DRAFT（試験直し）",
+     detail:["WORKBOOK pp.44-45・48-57（pp.46-47・58-59は範囲外）","FINAL DRAFT pp.28-39","考査の試験直しをして提出。授業メモ・ノートも併せて"]},
+
+    /* 12/9 */
+    {id:"mathb-note", date:"2026-12-09", time:"考査日", subject:"数学B(Ⅲ)③", method:"paper",
+     title:"完成ノート",
+     detail:["例題62〜65・68〜70・72〜74 の基本例題と基本練習","数学準備室前へ"]},
+
+    /* 12/20 */
+    {id:"geo-reflection", date:"2026-12-20", time:"23:59", subject:"地理総合②", method:"other",
+     title:"後期後半の振り返り（Googleフォーム）",
+     detail:["自己評価＋学習で気になったこと・疑問","配信されたフォームから回答（文量と内容で評価）"],
+     warn:"配布プリントの記載は「2月20日(日)」だが、Classroomの案内は12/20(日)23:59。"}
+  ];
+
+  var SCHEDULE = [
+    {date:"2026-12-03", label:"12/3", wd:"木", tag:"考査1日目",
+     slots:[
+       {p:"1限", t:"英語コミュニケーションⅡ⑦", note:"筆記＋リスニング", room:"2年6組"},
+       {p:"2限", t:"数学C（数Ⅲ履修者）②", note:"前回範囲（P41・42、P63〜65 など）も出題", room:"2年6組"},
+       {p:"3限", t:"物理基礎（理系）①", note:"円・単振動・万有引力", room:"2年1組"}
+     ], foot:"当日の提出: 英語の提出物一式（学習ノート・語彙ノート・Advanced Exercises・Reading Core・Keys to listeningⅡ）"},
+    {date:"2026-12-04", label:"12/4", wd:"金", tag:"考査2日目",
+     slots:[
+       {p:"1限", t:"公共⑦", note:"教科書p153〜197・準拠ノート中心", room:"2年6組"},
+       {p:"2限", t:"2保健③", note:"記述問題あり・訂正版が最新", room:"2年7組"},
+       {p:"3限", t:"履修なし", note:"待機: C棟2階 学習室", room:""}
+     ], foot:"当日の提出: 公共 授業ノート＋後期課題④（p123を除く）／保健の提出物"},
+    {date:"2026-12-07", label:"12/7", wd:"月", tag:"考査3日目",
+     slots:[
+       {p:"1限", t:"古典探究 前半2④", note:"漢文3題＋古文「光源氏誕生」（2単位・小柴垣は範囲外）", room:"2年3組"},
+       {p:"2限", t:"数学Ⅱ（数Ⅲ履修者）③", note:"教科書P195〜230・チャート209〜258", room:"2年6組"},
+       {p:"3限", t:"2地理総合②", note:"プリント⑳〜㉔・地図帳のアメリカ都市", room:"2年2組"}
+     ], foot:"3限終了後に地理のリピートノート提出。4限は化学の考査前日補習（希望者・11:55〜12:45）"},
+    {date:"2026-12-08", label:"12/8", wd:"火", tag:"考査4日目",
+     slots:[
+       {p:"1限", t:"論理・表現Ⅱ②", note:"WORKBOOK pp.44-45・48-57／FINAL DRAFT pp.28-39", room:"2年1組"},
+       {p:"2限", t:"化学前半③", note:"電池・電気分解・反応の速さ＋化学基礎の酸化還元から約20点", room:"2年3組"},
+       {p:"3限", t:"履修なし", note:"待機: C棟2階 学習室", room:""}
+     ], foot:"化学の考査が終わったら<b>解散後すぐ</b>、B棟1階 化学講義室前へ問題集ノートを提出"},
+    {date:"2026-12-09", label:"12/9", wd:"水", tag:"考査5日目",
+     slots:[
+       {p:"1限", t:"文学国語 前半③", note:"『こころ』P133〜156・現代文トレーニングP120〜131", room:"2年2組"},
+       {p:"2限", t:"数学B（数Ⅲ履修者）③", note:"教科書P70〜99・P106〜108の問題", room:"2年6組"},
+       {p:"3限", t:"人権・性教育講演会", note:"考査ではない", room:"講演"}
+     ], foot:"数学Bの考査日に完成ノートを数学準備室前へ"}
+  ];
+
+  /* ---------- state ---------- */
+  var state = load();
+  function load(){
+    try{
+      var raw = localStorage.getItem(STORE_KEY);
+      if(!raw) return {done:{}};
+      var o = JSON.parse(raw);
+      return {done:(o && o.done) || {}};
+    }catch(e){ return {done:{}}; }
+  }
+  function save(){
+    try{ localStorage.setItem(STORE_KEY, JSON.stringify({done:state.done, saved:new Date().toISOString()})); }catch(e){}
+  }
+
+  var submits = ITEMS.filter(function(i){ return !i.info; });
+  var filter = "all";
+
+  /* ---------- helpers ---------- */
+  function esc(s){
+    return String(s).replace(/[&<>"']/g, function(c){
+      return ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c];
+    });
+  }
+  function methodLabel(m){
+    return m === "loilo" ? "ロイロ" : m === "paper" ? "紙・ノート" : "Forms・その他";
+  }
+  function isoOf(item){
+    var m = /^(\d{1,2}):(\d{2})$/.exec(item.time);
+    if(!m) return null;
+    var hh = ("0" + m[1]).slice(-2);
+    return new Date(item.date + "T" + hh + ":" + m[2] + ":00+09:00");
+  }
+  function endOfDay(d){ return new Date(d + "T23:59:00+09:00"); }
+  function dayKey(offset){
+    var t = new Date(Date.now() + offset * 86400000);
+    return t.toLocaleDateString("en-CA", {timeZone:"Asia/Tokyo"});
+  }
+
+  /* ---------- progress ---------- */
+  function updateProgress(){
+    var total = submits.length;
+    var done = submits.filter(function(i){ return !!state.done[i.id]; }).length;
+    document.getElementById("pc").textContent = done;
+    document.getElementById("pt").textContent = total;
+    document.getElementById("pbar").style.width = (total ? (done/total*100) : 0) + "%";
+    var todo = total - done;
+    document.getElementById("n-all").textContent = "(" + total + ")";
+    document.getElementById("n-todo").textContent = "(" + todo + ")";
+  }
+
+  /* ---------- next due ---------- */
+  function renderNext(){
+    var now = new Date();
+    var upcoming = submits.map(function(i){
+      return {item:i, at:isoOf(i)};
+    }).filter(function(x){ return x.at && x.at > now; }).sort(function(a,b){ return a.at - b.at; });
+    var el = document.getElementById("next");
+    if(!upcoming.length){
+      el.innerHTML = '<div class="dot"></div><div><div class="lbl">次の締切</div>' +
+        '<div class="nm">予定された締切はすべて過ぎています</div>' +
+        '<div class="tm">時間割タブで考査の日程を確認してください</div></div>';
+      return;
+    }
+    var top = upcoming[0];
+    var ms = top.at - now;
+    var h = Math.floor(ms/3600000), m = Math.round((ms%3600000)/60000);
+    var left = h >= 24 ? (Math.floor(h/24) + "日" + (h%24) + "時間") : (h + "時間" + m + "分");
+    el.innerHTML = '<div class="dot"></div><div>' +
+      '<div class="lbl">次の締切</div>' +
+      '<div class="nm">' + esc(top.item.title) + '</div>' +
+      '<div class="tm">' + esc(fmtDate(top.item.date)) + " " + esc(top.item.time) + " ・ " + esc(top.item.subject) + " ・ あと " + left + '</div>' +
+      '</div>';
+  }
+  function fmtDate(d){
+    var p = d.split("-");
+    return parseInt(p[1],10) + "/" + parseInt(p[2],10);
+  }
+
+  /* ---------- timeline ---------- */
+  function matches(item){
+    if(filter === "all") return true;
+    if(filter === "todo") return !item.info && !state.done[item.id];
+    if(filter === "loilo") return item.method === "loilo";
+    if(filter === "paper") return item.method === "paper";
+    if(filter === "other") return item.method === "other";
+    return true;
+  }
+
+  function renderTimeline(){
+    var host = document.getElementById("timeline");
+    var now = new Date();
+    var html = "";
+    var shown = 0;
+
+    DAYS.forEach(function(day){
+      var items = ITEMS.filter(function(i){ return i.date === day.date && matches(i); });
+      if(!items.length) return;
+      shown += items.length;
+      var d = endOfDay(day.date);
+      var past = d < now;
+      var rel = day.date === dayKey(0) ? "今日" : day.date === dayKey(1) ? "明日" : null;
+      html += '<section class="day">';
+      html += '<div class="day-h"><span class="d">' + day.label + '</span><span class="w">(' + day.wd + ')</span>';
+      if(rel && !day.exam) html += '<span class="rel">' + rel + '</span>';
+      if(day.exam) html += '<span class="rel past">考査</span>';
+      html += '</div>';
+      if(day.note) html += '<div class="day-note">' + day.note + '</div>';
+
+      items.forEach(function(item){
+        var done = !!state.done[item.id];
+        var at = isoOf(item) || endOfDay(item.date);
+        var overdue = at < now;
+        var classes = "card" + (item.info ? " info no-check" : "") + (done ? " done" : "");
+        html += '<article class="' + classes + '" data-id="' + esc(item.id) + '">';
+        if(!item.info){
+          html += '<div class="tick"><input type="checkbox" ' + (done ? "checked" : "") +
+                  ' aria-label="' + esc(item.title) + 'を提出済みにする" data-check="' + esc(item.id) + '"></div>';
+        }
+        html += '<div class="body">';
+        html += '<div class="row1">';
+        html += '<span class="pill">' + esc(item.subject) + '</span>';
+        html += '<span class="pill method">' + esc(methodLabel(item.method)) + '</span>';
+        if(done) html += '<span class="pill done-badge">提出済み</span>';
+        if(overdue && !done) html += '<span class="pill closed">締切終了</span>';
+        html += '<span class="time">' + esc(item.time) + '</span>';
+        html += '</div>';
+        html += '<h3>' + esc(item.title) + '</h3>';
+        if(item.detail && item.detail.length){
+          html += '<ul class="detail">' + item.detail.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join("") + '</ul>';
+        }
+        if(item.warn) html += '<div class="warn"><b>注意</b> ' + esc(item.warn) + '</div>';
+        if(item.link) html += '<a class="link" href="' + esc(item.link.href) + '" target="_blank" rel="noopener">' + esc(item.link.text) + ' →</a>';
+        html += '</div></article>';
+      });
+      html += '</section>';
+    });
+
+    if(!shown){
+      html = '<div class="empty">この条件の項目はありません。<br>「すべて」に戻すと全件表示されます。</div>';
+    }
+    host.innerHTML = html;
+  }
+
+  /* ---------- schedule ---------- */
+  function renderSchedule(){
+    var host = document.getElementById("schedule");
+    var html = "";
+    SCHEDULE.forEach(function(day){
+      html += '<section class="sched-day">';
+      html += '<div class="hd"><span class="d">' + day.label + '</span><span class="w">(' + day.wd + ')</span><span class="badge">' + day.tag + '</span></div>';
+      day.slots.forEach(function(s){
+        var empty = !s.room;
+        html += '<div class="slot' + (empty ? " empty-slot" : "") + '">';
+        html += '<div class="p">' + esc(s.p) + '</div>';
+        html += '<div class="s">' + esc(s.t) + (s.note ? '<small>' + esc(s.note) + '</small>' : '') + '</div>';
+        html += '<div class="r' + (empty ? " wait" : "") + '">' + (empty ? "待機" : esc(s.room)) + '</div>';        html += '</div>';
+      });
+      if(day.foot) html += '<div class="sched-foot">' + day.foot + '</div>';
+      html += '</section>';
+    });
+
+    html += '<div class="times"><h2>考査日の時程</h2><div class="grid">' +
+      '<div>予鈴</div><div><b>8:35</b></div>' +
+      '<div>1校時</div><div><b>8:40〜9:30</b></div>' +
+      '<div>2校時</div><div><b>9:45〜10:35</b></div>' +
+      '<div>3校時</div><div><b>10:50〜11:40</b></div>' +
+      '<div>4校時</div><div><b>11:55〜12:45</b></div>' +
+      '<div>待機教室</div><div><b>C棟2階 学習室</b></div>' +
+      '</div></div>';
+
+    host.innerHTML = html;
+  }
+
+  /* ---------- events ---------- */
+  document.addEventListener("change", function(e){
+    var t = e.target;
+    if(t && t.matches('input[type=checkbox][data-check]')){
+      var id = t.getAttribute("data-check");
+      if(t.checked) state.done[id] = true; else delete state.done[id];
+      save();
+      updateProgress();
+      var card = t.closest(".card");
+      if(card){ card.classList.toggle("done", t.checked); }
+      var badge = card && card.querySelector(".done-badge");
+      var closed = card && card.querySelector(".pill.closed");
+      if(card){
+        if(t.checked){
+          if(!badge){
+            var p = document.createElement("span");
+            p.className = "pill done-badge";
+            p.textContent = "提出済み";
+            card.querySelector(".row1").insertBefore(p, card.querySelector(".time"));
+          }
+          if(closed) closed.remove();
+        }else{
+          if(badge) badge.remove();
+        }
+      }
+      if(filter === "todo") renderTimeline();
+    }
+  });
+
+  document.getElementById("filters").addEventListener("click", function(e){
+    var b = e.target.closest(".chip");
+    if(!b) return;
+    filter = b.getAttribute("data-f");
+    Array.prototype.forEach.call(this.querySelectorAll(".chip"), function(c){
+      c.setAttribute("aria-pressed", c === b ? "true" : "false");
+    });
+    renderTimeline();
+  });
+
+  document.querySelector(".tabbar").addEventListener("click", function(e){
+    var b = e.target.closest("button[data-tab]");
+    if(!b) return;
+    var tab = b.getAttribute("data-tab");
+    Array.prototype.forEach.call(this.querySelectorAll("button[data-tab]"), function(x){
+      x.setAttribute("aria-selected", x === b ? "true" : "false");
+    });
+    document.getElementById("view-timeline").hidden = tab !== "timeline";
+    document.getElementById("view-schedule").hidden = tab !== "schedule";
+    document.getElementById("view-more").hidden = tab !== "more";
+    window.scrollTo(0,0);
+  });
+
+  document.getElementById("reset").addEventListener("click", function(){
+    if(confirm("チェックをすべて外します。よろしいですか？")){
+      state.done = {};
+      save();
+      updateProgress();
+      renderTimeline();
+    }
+  });
+
+  /* ---------- init ---------- */
+  updateProgress();
+  renderNext();
+  renderTimeline();
+  renderSchedule();
+  setInterval(renderNext, 60000);
+})();
+</script>
+</body>
+</html>
