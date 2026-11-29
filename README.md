@@ -24,6 +24,13 @@
 科目カラー：英語=青、数学=紫、理科=緑、国語=臙脂、地歴公民=琥珀、保体=薔薇、その他=灰青。
 ライト／ダークは `prefers-color-scheme` で切り替わります。
 
+## デザイン（iOS Liquid Glass / iOS 26 風）
+Apple HIG の Liquid Glass を3層で構成しています。
+- 背景レイヤー：`.ambient` に固定のアンビエントグラデーション（ライト＝淡いスカイブルー→ラベンダー→ミント、ダーク＝ミッドナイトブルー→インディゴ）。3つの光の玉がゆっくり漂います（`prefers-reduced-motion` で停止）。
+- 機能レイヤー：画面下のタブバーは左右に余白のあるフローティング・ピル型ガラスドック（`env(safe-area-inset-bottom)` 対応、選択ピルは `.tab-glider` がスプリングで移動）。詳細シートは半透明ガラス＋背景ブラー＋グラブバー、ライトボックスは暗いガラス。フィルタピル・ボタンもガラス。
+- コンテンツレイヤー：カードは半透明フロスト（`backdrop-filter: blur(18px) saturate(180%)`）＋白のヘアライン縁＋上辺のスペキュラハイライトで、可読性優先。
+- 動き：`cubic-bezier(.22,1,.36,1)` のスプリング、タップ時 `scale(.985〜.94)` の沈み込み。`viewport-fit=cover` / `apple-mobile-web-app-status-bar-style=black-translucent` 設定済み。
+
 ## 資料（sheets/）の対応
 | 画像 | 元のPDF | 紐づけた提出物・時間割 |
 |---|---|---|
@@ -55,7 +62,8 @@
 - チェックのlocalStorage保存と再読み込み後の復元（1/21表示）
 - 詳細シート：範囲の箇条書き・注意・資料画像。全19件の資料画像が `complete && naturalWidth > 0`
 - 時間割タブ：5日・15コマ・科目からの範囲表ボタン12個。参考タブ：資料12件＋パネル5つ、サムネイル全読み込み
-- コンソールエラー0・JS例外0・リクエスト失敗0、横スクロールなし（ライト／ダーク両方）
+- コンソールエラー0・JS例外0・リクエスト失敗0・外部リクエスト0、横スクロールなし（ライト／ダーク両方）
+- ガラス表現：`.card` blur(18px)／`.chip` blur(20px)／`.tabbar` blur(30px)／`.sheet` blur(36px)／`.topbar` blur(26px)、スプリング `cubic-bezier(.22,1,.36,1)`、タブの選択ピルが1/3幅ぶん移動（0→107px）
 
 ## 公開
 GitHub Pages：https://porunnga1234.github.io/exam-checklist/
