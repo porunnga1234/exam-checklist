@@ -77,6 +77,7 @@ Geminiで作ったHTML（`attachments/2026-11-29/…提出物_時間割ノート
 - `shot-more.png` / `shot-more-full.png` … 参考・設定タブ
 - `shot-dark-more.png` / `shot-dark-detail.png` … 夜テーマ
 - `shot-add.png` / `shot-backup.png` / `shot-reset.png` … 追加・引き継ぎ・初期化のシート
+- `shot-desktop.png` / `shot-desktop-detail.png` … PC幅（1280×900）の表示
 
 ## 検証と撮り直し
 ```
