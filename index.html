@@ -3,48 +3,76 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0b1220" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f3f4f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a0f18" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="提出物">
+<meta name="format-detection" content="telephone=no">
 <title>後期第Ⅱ中間考査 提出物タイムライン</title>
 <style>
   :root{
-    --bg:#f4f5f7;
+    --bg:#f3f4f7;
     --card:#ffffff;
-    --card2:#fafbfc;
-    --text:#16181d;
-    --muted:#67707e;
-    --line:#e3e6ea;
+    --card2:#f8f9fb;
+    --text:#14161b;
+    --muted:#6a7280;
+    --line:#e4e7ec;
     --accent:#2563eb;
     --accent-soft:#e8effd;
     --ok:#0f9d68;
-    --ok-soft:#e7f7f0;
-    --warn:#b45309;
-    --warn-soft:#fff5e8;
-    --danger:#c8322b;
+    --ok-soft:#e6f7f0;
+    --warn:#9a5306;
+    --warn-soft:#fff6e6;
+    --danger:#c0322b;
     --danger-soft:#fdeceb;
-    --shadow:0 1px 2px rgba(16,24,40,.06),0 1px 3px rgba(16,24,40,.04);
+    --sh-sm:0 1px 2px rgba(16,24,40,.05);
+    --sh:0 2px 10px rgba(16,24,40,.06);
+    --sh-lg:0 16px 40px rgba(16,24,40,.22);
     --radius:16px;
+    --eng:#2f6fed; --eng-bg:#e9effd;
+    --math:#6f51c9; --math-bg:#efeafb;
+    --sci:#0b8074; --sci-bg:#e2f4f1;
+    --jp:#b23f47;  --jp-bg:#fbeaeb;
+    --soc:#966a18; --soc-bg:#fbf2e3;
+    --pe:#b34570;  --pe-bg:#fbe9f0;
+    --otr:#57657a; --otr-bg:#eef1f5;
   }
   @media (prefers-color-scheme: dark){
     :root{
-      --bg:#0b1220;
-      --card:#151d2b;
-      --card2:#1a2332;
-      --text:#e8ecf3;
-      --muted:#98a3b3;
-      --line:#26313f;
-      --accent:#6ea2ff;
-      --accent-soft:#1b2b45;
-      --ok:#3ddc9a;
+      --bg:#0a0f18;
+      --card:#141b26;
+      --card2:#19212e;
+      --text:#e9edf4;
+      --muted:#98a2b3;
+      --line:#26303e;
+      --accent:#7aa7ff;
+      --accent-soft:#1a2740;
+      --ok:#43d99e;
       --ok-soft:#12291f;
       --warn:#f0b264;
-      --warn-soft:#2b2317;
+      --warn-soft:#2a2116;
       --danger:#ff8b83;
-      --danger-soft:#2e1a19;
-      --shadow:none;
+      --danger-soft:#2d1917;
+      --sh-sm:none;
+      --sh:none;
+      --sh-lg:0 16px 40px rgba(0,0,0,.55);
+      --eng:#8cb0ff; --eng-bg:#18233a;
+      --math:#b7a0f2; --math-bg:#211b35;
+      --sci:#54d3bf; --sci-bg:#0e2a26;
+      --jp:#f08c92;  --jp-bg:#2e1a1c;
+      --soc:#e2b76c; --soc-bg:#2a2216;
+      --pe:#f290b4;  --pe-bg:#2c1922;
+      --otr:#a2b2c7; --otr-bg:#1b2431;
     }
   }
+  [data-g="eng"]{--sc:var(--eng);--sb:var(--eng-bg)}
+  [data-g="math"]{--sc:var(--math);--sb:var(--math-bg)}
+  [data-g="sci"]{--sc:var(--sci);--sb:var(--sci-bg)}
+  [data-g="jp"]{--sc:var(--jp);--sb:var(--jp-bg)}
+  [data-g="soc"]{--sc:var(--soc);--sb:var(--soc-bg)}
+  [data-g="pe"]{--sc:var(--pe);--sb:var(--pe-bg)}
+  [data-g="otr"]{--sc:var(--otr);--sb:var(--otr-bg)}
+
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;padding:0}
   body{
@@ -54,205 +82,393 @@
     font-size:15px;
     line-height:1.55;
     -webkit-text-size-adjust:100%;
-    padding-bottom:calc(72px + env(safe-area-inset-bottom));
+    padding-bottom:calc(74px + env(safe-area-inset-bottom));
+    overflow-x:hidden;
   }
-  h1,h2,h3,p,ul{margin:0}
+  body.locked{overflow:hidden}
+  h1,h2,h3,p,ul,figure{margin:0}
   ul{padding:0;list-style:none}
+  button{font-family:inherit}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
-  /* ---------- header ---------- */
+  /* ---------------- header ---------------- */
   .topbar{
     position:sticky;top:0;z-index:20;
-    background:color-mix(in srgb, var(--bg) 88%, transparent);
-    backdrop-filter:saturate(160%) blur(12px);
-    -webkit-backdrop-filter:saturate(160%) blur(12px);
+    background:var(--bg);
+    background:color-mix(in srgb, var(--bg) 86%, transparent);
+    backdrop-filter:saturate(170%) blur(14px);
+    -webkit-backdrop-filter:saturate(170%) blur(14px);
     border-bottom:1px solid var(--line);
-    padding:calc(10px + env(safe-area-inset-top)) 16px 10px;
   }
-  .topbar .eyebrow{font-size:11px;letter-spacing:.08em;color:var(--muted);font-weight:600}
-  .topbar h1{font-size:17px;line-height:1.35;font-weight:700;margin-top:2px}
-  .progress-wrap{margin-top:10px}
-  .progress-meta{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:12px;color:var(--muted)}
-  .progress-meta b{font-size:16px;color:var(--text);font-variant-numeric:tabular-nums}
-  .bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:6px}
-  .bar>span{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#2563eb,#22c55e);transition:width .25s ease}
-  @media (prefers-color-scheme: dark){ .bar>span{background:linear-gradient(90deg,#5b8cff,#34d399)} }
+  .top-in{
+    display:flex;align-items:center;justify-content:space-between;gap:14px;
+    padding:calc(12px + env(safe-area-inset-top)) 18px 12px;
+    max-width:720px;margin:0 auto;
+  }
+  .eyebrow{
+    display:flex;align-items:center;gap:6px;
+    font-size:10.5px;font-weight:800;letter-spacing:.11em;color:var(--muted);
+  }
+  .eyebrow .pip{width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+  .topbar h1{font-size:19px;line-height:1.25;font-weight:800;letter-spacing:-.015em;margin-top:5px}
+  .range{font-size:11.5px;color:var(--muted);margin-top:4px;font-variant-numeric:tabular-nums;display:flex;align-items:center;gap:6px}
+  .range .sep{opacity:.5}
+  .meta-line{font-size:11.5px;color:var(--muted);margin-top:5px;font-variant-numeric:tabular-nums}
+  .meta-line b{color:var(--text);font-weight:700}
+  .ring{position:relative;width:66px;height:66px;flex:none}
+  .ring svg{width:66px;height:66px;transform:rotate(-90deg);display:block}
+  .ring .c{fill:none;stroke:var(--line);stroke-width:6}
+  .ring .v{fill:none;stroke:var(--accent);stroke-width:6;stroke-linecap:round;transition:stroke-dashoffset .4s ease,stroke .3s}
+  .ring-t{
+    position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:1px;
+    font-variant-numeric:tabular-nums;
+  }
+  .ring-t b{font-size:18px;font-weight:800;letter-spacing:-.02em;line-height:1}
+  .ring-t span{font-size:10px;color:var(--muted);font-weight:700;line-height:1}
 
-  /* ---------- next due ---------- */
+  /* ---------------- next ---------------- */
   .next{
-    margin:14px 16px 0;padding:12px 14px;border-radius:14px;
-    background:var(--accent-soft);border:1px solid color-mix(in srgb, var(--accent) 24%, transparent);
-    display:flex;gap:10px;align-items:flex-start;
+    position:relative;overflow:hidden;
+    margin:14px auto 0;max-width:684px;padding:13px 14px 13px 17px;border-radius:14px;
+    background:var(--card);border:1px solid var(--line);box-shadow:var(--sh-sm);
+    display:flex;align-items:center;gap:12px;
   }
-  .next .dot{width:8px;height:8px;border-radius:99px;background:var(--accent);margin-top:7px;flex:none}
-  .next .lbl{font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--accent)}
-  .next .nm{font-size:14px;font-weight:600;margin-top:1px}
-  .next .tm{font-size:12px;color:var(--muted);margin-top:2px}
+  .next::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--sc,var(--accent))}
+  .next .txt{min-width:0;flex:1}
+  .next .lbl{font-size:10px;font-weight:800;letter-spacing:.1em;color:var(--sc,var(--accent))}
+  .next .nm{font-size:14.5px;font-weight:700;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .next .tm{font-size:11.5px;color:var(--muted);margin-top:2px;font-variant-numeric:tabular-nums}
+  .countdown{
+    flex:none;font-size:11.5px;font-weight:800;padding:6px 10px;border-radius:99px;
+    background:var(--sb,var(--accent-soft));color:var(--sc,var(--accent));font-variant-numeric:tabular-nums;white-space:nowrap;
+  }
 
-  /* ---------- filters ---------- */
+  /* ---------------- filters ---------------- */
   .filters{
-    display:flex;gap:8px;overflow-x:auto;padding:12px 16px 4px;
+    display:flex;gap:8px;overflow-x:auto;padding:14px 30px 2px 18px;max-width:720px;margin:0 auto;
     scrollbar-width:none;-webkit-overflow-scrolling:touch;
+    -webkit-mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 26px),transparent 100%);
+    mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 26px),transparent 100%);
   }
   .filters::-webkit-scrollbar{display:none}
   .chip{
     flex:none;border:1px solid var(--line);background:var(--card);color:var(--muted);
-    font:inherit;font-size:13px;font-weight:600;padding:8px 14px;border-radius:99px;
-    min-height:38px;cursor:pointer;
+    font-size:12.5px;font-weight:700;padding:0 14px;border-radius:99px;
+    min-height:38px;cursor:pointer;display:inline-flex;align-items:center;gap:5px;
+    transition:background .15s,color .15s,border-color .15s;
   }
   .chip[aria-pressed="true"]{background:var(--text);border-color:var(--text);color:var(--bg)}
-  .chip .n{font-variant-numeric:tabular-nums;opacity:.75;margin-left:4px}
+  .chip .n{font-variant-numeric:tabular-nums;opacity:.7;font-size:11px;font-weight:800}
 
-  /* ---------- timeline ---------- */
-  main{padding:0 16px}
-  .day{margin-top:18px}
-  .day-h{display:flex;align-items:center;gap:8px;padding:0 2px 8px}
-  .day-h .d{font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}
-  .day-h .w{font-size:12px;color:var(--muted)}
+  /* ---------------- timeline ---------------- */
+  main{padding:0 18px;max-width:720px;margin:0 auto}
+  .day{margin-top:20px}
+  .day-h{display:flex;align-items:center;gap:7px;padding:0 2px 9px}
+  .day-h .d{font-size:16.5px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+  .day-h .w{font-size:12px;font-weight:600;color:var(--muted)}
+  .day-h .rule{flex:1;height:1px;background:var(--line);margin:0 2px 0 4px}
   .rel{
-    font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;
-    background:var(--accent);color:#fff;
+    font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:99px;
+    background:var(--accent);color:#fff;letter-spacing:.02em;flex:none;
   }
-  .rel.past{background:var(--line);color:var(--muted)}
+  .rel.soon{background:var(--accent-soft);color:var(--accent)}
+  .rel.exam{background:transparent;border:1px solid var(--line);color:var(--muted)}
+  @media (prefers-color-scheme: dark){ .rel{color:#0a0f18} }
   .day-note{
-    margin:0 2px 10px;font-size:12px;color:var(--muted);
-    background:var(--card2);border:1px dashed var(--line);border-radius:10px;padding:8px 10px;
+    margin:0 0 11px;font-size:12px;color:var(--muted);line-height:1.6;
+    background:var(--card2);border:1px solid var(--line);border-radius:11px;padding:9px 11px;
   }
-  .day-note b{color:var(--text);font-weight:600}
+  .day-note b{color:var(--text);font-weight:700}
 
   .card{
+    position:relative;overflow:hidden;
+    display:grid;grid-template-columns:40px 1fr;column-gap:6px;
     background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
-    box-shadow:var(--shadow);padding:12px 14px 13px;margin-bottom:10px;
-    display:grid;grid-template-columns:44px 1fr;column-gap:6px;
+    box-shadow:var(--sh-sm);padding:13px 14px 12px 16px;margin-bottom:10px;
+    transition:opacity .2s,border-color .2s;
   }
-  .card .tick{display:flex;align-items:flex-start;justify-content:center;padding-top:2px;min-height:44px}
+  .card::before{
+    content:"";position:absolute;left:0;top:11px;bottom:11px;width:3px;border-radius:0 3px 3px 0;
+    background:var(--sc);opacity:.9;
+  }
+  .card.done{opacity:.55}
+  .card.done::before{opacity:.35}
+  .card.no-check{grid-template-columns:1fr}
+  .card .tick{display:flex;align-items:flex-start;justify-content:center;padding-top:1px}
   .card input[type=checkbox]{
-    appearance:none;-webkit-appearance:none;width:26px;height:26px;margin:0;
+    appearance:none;-webkit-appearance:none;width:25px;height:25px;margin:0;
     border:2px solid var(--line);border-radius:9px;background:var(--card);
-    position:relative;cursor:pointer;transition:background .15s,border-color .15s;
+    position:relative;cursor:pointer;transition:background .15s,border-color .15s,transform .12s;
+    flex:none;
   }
+  .card input[type=checkbox]:active{transform:scale(.92)}
   .card input[type=checkbox]:checked{background:var(--ok);border-color:var(--ok)}
   .card input[type=checkbox]:checked::after{
-    content:"";position:absolute;left:8px;top:3.5px;width:6px;height:12px;
+    content:"";position:absolute;left:7.5px;top:3px;width:6px;height:12px;
     border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(42deg);
   }
-  .card.no-check{grid-template-columns:1fr}
-  .card.no-check .body{padding-left:2px}
+  @media (prefers-color-scheme: dark){ .card input[type=checkbox]:checked::after{border-color:#08120d} }
 
-  .row1{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:4px}
-  .pill{
-    font-size:11px;font-weight:700;padding:3px 8px;border-radius:99px;
-    background:var(--accent-soft);color:var(--accent);white-space:nowrap;
+  .row1{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:5px}
+  .subj{
+    display:inline-flex;align-items:center;gap:5px;max-width:100%;
+    font-size:11px;font-weight:800;letter-spacing:.01em;
+    padding:3px 9px 3px 8px;border-radius:99px;background:var(--sb);color:var(--sc);
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
   }
-  .pill.method{background:var(--card2);color:var(--muted);border:1px solid var(--line)}
-  .pill.done-badge{background:var(--ok-soft);color:var(--ok)}
-  .pill.closed{background:var(--danger-soft);color:var(--danger)}
+  .subj i{width:5px;height:5px;border-radius:50%;background:var(--sc);flex:none}
+  .meth{
+    font-size:10.5px;font-weight:700;padding:3px 7px;border-radius:7px;
+    color:var(--muted);border:1px solid var(--line);white-space:nowrap;
+  }
+  .badge-done{font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:99px;background:var(--ok-soft);color:var(--ok)}
+  .badge-closed{font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:99px;background:var(--danger-soft);color:var(--danger)}
   .time{
-    margin-left:auto;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;
-    color:var(--text);white-space:nowrap;
+    margin-left:auto;font-size:13.5px;font-weight:800;font-variant-numeric:tabular-nums;
+    color:var(--text);white-space:nowrap;letter-spacing:-.01em;
   }
-  .time small{font-weight:600;color:var(--muted);font-size:11px;margin-left:2px}
-  .card h3{font-size:15px;line-height:1.4;font-weight:700;letter-spacing:.01em}
-  .card.done h3{color:var(--muted);text-decoration:line-through;text-decoration-thickness:1px}
-  .card .detail{margin-top:6px;font-size:12.5px;color:var(--muted);line-height:1.6}
-  .card .detail li{position:relative;padding-left:11px}
-  .card .detail li+li{margin-top:3px}
-  .card .detail li::before{content:"";position:absolute;left:2px;top:8px;width:4px;height:4px;border-radius:99px;background:var(--line)}
+  .card h3{font-size:15px;line-height:1.42;font-weight:700;letter-spacing:.005em}
+  .card.done h3{text-decoration:line-through;text-decoration-thickness:1px;color:var(--muted)}
+  .lead{margin-top:5px;font-size:12.5px;line-height:1.6;color:var(--muted);overflow-wrap:anywhere}
   .warn{
-    margin-top:8px;background:var(--warn-soft);border:1px solid color-mix(in srgb, var(--warn) 26%, transparent);
-    color:var(--warn);border-radius:10px;padding:8px 10px;font-size:12px;line-height:1.55;
+    margin-top:9px;background:var(--warn-soft);border:1px solid var(--warn-soft);
+    border-color:color-mix(in srgb,var(--warn) 22%, transparent);
+    color:var(--warn);border-radius:10px;padding:8px 10px;font-size:11.5px;line-height:1.55;
   }
-  .warn b{font-weight:700}
-  .card.info{background:var(--card2);border-style:dashed;box-shadow:none}
+  .warn b{font-weight:800}
   .link{
-    display:inline-block;margin-top:8px;font-size:12.5px;font-weight:600;color:var(--accent);
-    text-decoration:none;border-bottom:1px solid color-mix(in srgb, var(--accent) 40%, transparent);
+    display:inline-block;margin-top:9px;font-size:12.5px;font-weight:700;color:var(--accent);
+    text-decoration:none;border-bottom:1px solid var(--accent);
     padding-bottom:1px;word-break:break-all;
   }
-  .empty{color:var(--muted);font-size:13px;text-align:center;padding:28px 12px}
+  .acts{display:flex;gap:8px;margin-top:11px}
+  .opener{
+    flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    min-height:40px;padding:0 12px;border-radius:11px;cursor:pointer;
+    border:1px solid var(--sc);
+    border-color:color-mix(in srgb,var(--sc) 26%, transparent);
+    background:var(--sb);
+    background:color-mix(in srgb,var(--sb) 62%, transparent);
+    color:var(--sc);font-size:12.5px;font-weight:800;letter-spacing:.01em;
+  }
+  .opener:active{transform:scale(.99)}
+  .opener svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+  .opener .cnt{
+    font-size:10px;font-weight:800;padding:1px 6px;border-radius:99px;
+    background:var(--sc);color:#fff;font-variant-numeric:tabular-nums;
+  }
+  @media (prefers-color-scheme: dark){ .opener .cnt{color:#0a0f18} }
+  .empty{color:var(--muted);font-size:13px;text-align:center;padding:34px 12px;line-height:1.7}
 
-  /* ---------- schedule ---------- */
+  /* ---------------- schedule ---------------- */
   .sched-day{
     background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
-    box-shadow:var(--shadow);margin-top:12px;overflow:hidden;
+    box-shadow:var(--sh-sm);margin-top:12px;overflow:hidden;
   }
   .sched-day>.hd{
-    display:flex;align-items:baseline;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line);
-    background:var(--card2);
+    display:flex;align-items:baseline;gap:8px;padding:12px 15px;
+    border-bottom:1px solid var(--line);background:var(--card2);
   }
-  .sched-day>.hd .d{font-weight:700;font-size:15px}
+  .sched-day>.hd .d{font-weight:800;font-size:15px;font-variant-numeric:tabular-nums}
   .sched-day>.hd .w{font-size:12px;color:var(--muted)}
-  .sched-day>.hd .badge{margin-left:auto;font-size:11px;font-weight:700;color:var(--accent);background:var(--accent-soft);padding:3px 8px;border-radius:99px;white-space:nowrap}
-  .slot{display:grid;grid-template-columns:46px 1fr auto;gap:8px;align-items:center;padding:11px 14px;border-top:1px solid var(--line)}
+  .sched-day>.hd .tag{
+    margin-left:auto;font-size:10.5px;font-weight:800;color:var(--accent);
+    background:var(--accent-soft);padding:3px 9px;border-radius:99px;white-space:nowrap;
+  }
+  .slot{display:grid;grid-template-columns:34px 1fr auto;gap:9px;padding:11px 15px;border-top:1px solid var(--line);align-items:start}
   .slot:first-of-type{border-top:none}
-  .slot .p{font-size:12px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
-  .slot .s{font-size:14px;font-weight:600}
-  .slot .s small{display:block;font-size:11px;font-weight:500;color:var(--muted)}
-  .slot .r{font-size:11px;font-weight:700;padding:3px 8px;border-radius:8px;background:var(--accent-soft);color:var(--accent);white-space:nowrap}
-  .slot.empty-slot .s{color:var(--muted);font-weight:500}
+  .slot .p{font-size:11px;font-weight:800;color:var(--muted);font-variant-numeric:tabular-nums;padding-top:2px}
+  .slot .tt{font-size:14px;font-weight:700;display:flex;align-items:center;gap:5px;flex-wrap:wrap;line-height:1.4}
+  .slot .tt i{width:6px;height:6px;border-radius:50%;background:var(--sc);flex:none;margin-top:1px}
+  .slot .nn{font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.55}
+  .slot .r{
+    font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:7px;
+    background:var(--sb);color:var(--sc);white-space:nowrap;margin-top:1px;
+  }
   .slot .r.wait{background:var(--card2);color:var(--muted);border:1px solid var(--line)}
-  .sched-foot{padding:10px 14px 12px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);background:var(--card2)}
-  .sched-foot b{color:var(--warn)}
+  .slot.empty-slot .tt{color:var(--muted);font-weight:600}
+  .plink{
+    display:inline-flex;align-items:center;gap:5px;margin-top:7px;min-height:30px;padding:0 10px;
+    border-radius:8px;cursor:pointer;font-size:11px;font-weight:800;
+    border:1px solid var(--sc);
+    border-color:color-mix(in srgb,var(--sc) 26%, transparent);
+    background:var(--sb);
+    background:color-mix(in srgb,var(--sb) 62%, transparent);color:var(--sc);
+  }
+  .plink svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .sched-foot{padding:10px 15px 12px;border-top:1px solid var(--line);font-size:11.5px;color:var(--muted);background:var(--card2);line-height:1.6}
+  .sched-foot b{color:var(--warn);font-weight:800}
   .times{
     margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
-    padding:12px 14px;box-shadow:var(--shadow);
+    padding:14px 15px;box-shadow:var(--sh-sm);
   }
-  .times h2{font-size:13px;font-weight:700;margin-bottom:8px}
-  .times .grid{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
-  .times .grid b{color:var(--text);font-weight:600}
+  .times h2{font-size:12px;font-weight:800;letter-spacing:.04em;color:var(--muted);margin-bottom:9px}
+  .times .grid{display:grid;grid-template-columns:1fr 1fr;gap:7px 12px;font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .times .grid b{color:var(--text);font-weight:700}
+  .times .opener{margin-top:12px;min-height:38px;font-size:12px}
 
-  /* ---------- more ---------- */
-  .panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px;margin-top:12px;box-shadow:var(--shadow)}
-  .panel h2{font-size:14px;font-weight:700;margin-bottom:8px}
-  .panel ul.plain li{padding:8px 0;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
-  .panel ul.plain li:first-child{border-top:none}
-  .panel ul.plain b{display:block;color:var(--text);font-size:13.5px;font-weight:600}
-  .panel ul.plain .hl{font-style:normal;font-weight:700;color:var(--accent)}
-  .meta{font-size:11.5px;color:var(--muted);line-height:1.7}
+  /* ---------------- panels (参考) ---------------- */
+  .panel{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:15px;margin-top:12px;box-shadow:var(--sh-sm);
+  }
+  .panel h2{font-size:13.5px;font-weight:800;margin-bottom:9px;display:flex;align-items:center;gap:7px}
+  .panel h2 .n{font-size:10.5px;font-weight:800;color:var(--accent);background:var(--accent-soft);padding:2px 7px;border-radius:99px}
+  .panel ul.plain li{padding:9px 0;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);line-height:1.6}
+  .panel ul.plain li:first-child{border-top:none;padding-top:0}
+  .panel ul.plain b{display:block;color:var(--text);font-size:13px;font-weight:700;margin-bottom:1px}
+  .panel ul.plain .hl{font-style:normal;font-weight:800;color:var(--accent)}
+  .meta{font-size:11.5px;color:var(--muted);line-height:1.75}
   .btn{
     display:inline-flex;align-items:center;justify-content:center;gap:6px;
     min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);
-    background:var(--card);color:var(--text);font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;
+    background:var(--card);color:var(--text);font-size:13.5px;font-weight:700;cursor:pointer;
   }
-  .btn.danger{color:var(--danger);border-color:color-mix(in srgb, var(--danger) 35%, transparent)}
+  .btn.danger{color:var(--danger);border-color:color-mix(in srgb,var(--danger) 32%, transparent)}
+  .slist li+li{margin-top:8px}
+  .slist button{
+    width:100%;display:flex;align-items:center;gap:11px;text-align:left;cursor:pointer;
+    padding:8px;border-radius:12px;border:1px solid var(--line);background:var(--card2);
+    color:var(--text);
+  }
+  .slist img{
+    width:42px;height:58px;object-fit:cover;object-position:top center;flex:none;
+    border-radius:6px;border:1px solid var(--line);background:#fff;
+  }
+  .slist .tx{min-width:0;flex:1}
+  .slist .tx b{display:block;font-size:12.5px;font-weight:700;line-height:1.4}
+  .slist .tx em{display:block;font-style:normal;font-size:10.5px;color:var(--muted);margin-top:3px}
+  .slist .go{font-size:11px;font-weight:800;color:var(--sc);flex:none}
+  .slist [data-g]{--sc:var(--otr);--sb:var(--otr-bg)}
 
-  /* ---------- tabbar ---------- */
+  /* ---------------- tabbar ---------------- */
   .tabbar{
     position:fixed;left:0;right:0;bottom:0;z-index:30;
-    display:grid;grid-template-columns:repeat(3,1fr);
-    background:color-mix(in srgb, var(--card) 92%, transparent);
-    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    display:grid;grid-template-columns:repeat(3,minmax(0,240px));justify-content:center;
+    background:var(--card);
+    background:color-mix(in srgb, var(--card) 90%, transparent);
+    backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
     border-top:1px solid var(--line);
     padding-bottom:env(safe-area-inset-bottom);
   }
   .tabbar button{
-    border:0;background:none;font:inherit;color:var(--muted);
-    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
-    min-height:58px;padding:6px 0 8px;font-size:11px;font-weight:600;cursor:pointer;
+    border:0;background:none;color:var(--muted);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+    min-height:58px;padding:7px 0 8px;font-size:10.5px;font-weight:700;cursor:pointer;
+    position:relative;
   }
-  .tabbar button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .tabbar button svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
   .tabbar button[aria-selected="true"]{color:var(--accent)}
+  .tabbar button[aria-selected="true"]::before{
+    content:"";position:absolute;top:0;width:28px;height:2.5px;border-radius:0 0 3px 3px;background:var(--accent);
+  }
   [hidden]{display:none !important}
+
+  /* ---------------- sheet (modal) ---------------- */
+  .scrim{
+    position:fixed;inset:0;z-index:60;background:rgba(8,12,20,.45);
+    opacity:0;transition:opacity .22s ease;
+    backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);
+  }
+  .scrim.on{opacity:1}
+  .sheet{
+    position:fixed;left:0;right:0;bottom:0;z-index:61;max-height:88vh;
+    display:flex;flex-direction:column;
+    background:var(--bg);border-radius:22px 22px 0 0;box-shadow:var(--sh-lg);
+    transform:translateY(103%);transition:transform .3s cubic-bezier(.22,.85,.24,1);
+    padding-bottom:env(safe-area-inset-bottom);
+  }
+  .sheet.on{transform:translateY(0)}
+  .grip{width:40px;height:4px;border-radius:99px;background:var(--line);margin:9px auto 0;flex:none}
+  .sh-head{position:relative;padding:11px 18px 13px;border-bottom:1px solid var(--line);flex:none;background:var(--card)}
+  .sh-head::after{
+    content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--sc);
+  }
+  .sh-meta{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .sh-head h2{font-size:17px;font-weight:800;line-height:1.38;margin-top:7px;padding-right:42px;letter-spacing:-.01em}
+  .x{
+    position:absolute;right:12px;top:11px;width:34px;height:34px;border-radius:50%;
+    border:1px solid var(--line);background:var(--card2);color:var(--muted);
+    font-size:14px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;
+  }
+  .sh-body{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:15px 18px 28px}
+  .sh-sec{margin-bottom:17px}
+  .sh-sec:last-child{margin-bottom:0}
+  .sh-sec h3{
+    font-size:10.5px;font-weight:800;letter-spacing:.1em;color:var(--muted);
+    margin-bottom:8px;display:flex;align-items:center;gap:7px;
+  }
+  .sh-sec h3 .n{font-size:10px;font-weight:800;color:var(--sc);background:var(--sb);padding:1px 7px;border-radius:99px;letter-spacing:0}
+  .bul{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 14px}
+  .bul li{position:relative;padding-left:14px;font-size:13px;line-height:1.68;overflow-wrap:anywhere}
+  .bul li+li{margin-top:6px}
+  .bul li::before{content:"";position:absolute;left:3px;top:9.5px;width:4px;height:4px;border-radius:50%;background:var(--sc);opacity:.75}
+  .sh-body .warn{margin-top:10px}
+  .shot{margin-bottom:12px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+  .shot-btn{
+    display:block;width:100%;padding:0;border:0;background:var(--card2);cursor:zoom-in;
+    position:relative;line-height:0;
+  }
+  .shot-btn img{display:block;width:100%;height:auto;background:#fff}
+  .zoomhint{
+    position:absolute;right:9px;bottom:9px;font-size:10px;font-weight:800;letter-spacing:.02em;
+    background:rgba(12,16,24,.72);color:#fff;padding:4px 9px;border-radius:99px;
+    display:inline-flex;align-items:center;gap:4px;line-height:1.3;
+  }
+  .zoomhint svg{width:11px;height:11px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+  .shot figcaption{padding:9px 12px 11px;font-size:11px;color:var(--muted);line-height:1.55}
+  .shot figcaption b{display:block;color:var(--text);font-size:12.5px;font-weight:700;margin-bottom:2px;line-height:1.45}
+  .shot.failed .shot-btn{background:var(--danger-soft);min-height:90px;display:flex;align-items:center;justify-content:center;cursor:default}
+  .shot.failed .shot-btn::after{content:"資料の画像を読み込めませんでした";font-size:11.5px;color:var(--danger);line-height:1.5}
+  .shot.failed img{display:none}
+
+  /* ---------------- lightbox ---------------- */
+  .lb{position:fixed;inset:0;z-index:80;background:#070a10;display:flex;flex-direction:column}
+  .lb-bar{
+    display:flex;align-items:center;gap:10px;flex:none;
+    padding:calc(10px + env(safe-area-inset-top)) 14px 9px;color:#e8edf5;
+  }
+  .lb-bar .t{font-size:11.5px;font-weight:700;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .lb-bar button{
+    flex:none;min-height:34px;padding:0 11px;border-radius:99px;cursor:pointer;
+    border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#e8edf5;
+    font-size:11.5px;font-weight:800;
+  }
+  .lb-scroll{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:0 0 30px}
+  .lb-scroll img{display:block;width:100%;height:auto;background:#fff}
+  .lb-scroll img.big{width:240%;max-width:none}
+
+  @media (prefers-reduced-motion: reduce){
+    .sheet,.scrim,.bar>span{transition:none}
+  }
 </style>
 </head>
 <body>
 
 <header class="topbar">
-  <div class="eyebrow">2年 後期第Ⅱ中間考査 12/3–12/9</div>
-  <h1>提出物タイムライン</h1>
-  <div class="progress-wrap">
-    <div class="progress-meta">
-      <span>提出の進み具合</span>
-      <span><b id="pc">0</b> / <span id="pt">0</span> 件</span>
+  <div class="top-in">
+    <div class="txt">
+      <div class="eyebrow"><span class="pip"></span>2年 後期第Ⅱ中間考査</div>
+      <h1>提出物タイムライン</h1>
+      <div class="range"><span>12月3日（木）– 12月9日（水）</span></div>
+      <div class="meta-line" id="meta-line"><span id="days-left">考査まで</span> ・ 未完了 <b><span id="pz">0</span></b> 件</div>
     </div>
-    <div class="bar"><span id="pbar"></span></div>
+    <div class="ring" aria-hidden="true">
+      <svg viewBox="0 0 66 66">
+        <circle class="c" cx="33" cy="33" r="27"></circle>
+        <circle class="v" id="ringv" cx="33" cy="33" r="27" stroke-dasharray="169.6" stroke-dashoffset="169.6"></circle>
+      </svg>
+      <div class="ring-t"><b id="pc2">0</b><span>/<span id="pt2">0</span></span></div>
+    </div>
   </div>
 </header>
 
 <section id="view-timeline">
-  <div class="next" id="next"></div>
+  <div class="next" id="next" data-g="otr"></div>
   <div class="filters" id="filters">
-    <button class="chip" data-f="all" aria-pressed="true">すべて <span class="n" id="n-all"></span></button>
-    <button class="chip" data-f="todo" aria-pressed="false">未完了 <span class="n" id="n-todo"></span></button>
+    <button class="chip" data-f="all" aria-pressed="true">すべて<span class="n" id="n-all"></span></button>
+    <button class="chip" data-f="todo" aria-pressed="false">未完了<span class="n" id="n-todo"></span></button>
+    <button class="chip" data-f="sheets" aria-pressed="false">資料あり<span class="n" id="n-sheets"></span></button>
     <button class="chip" data-f="loilo" aria-pressed="false">ロイロ</button>
     <button class="chip" data-f="paper" aria-pressed="false">紙・ノート</button>
     <button class="chip" data-f="other" aria-pressed="false">Forms・その他</button>
@@ -265,49 +481,10 @@
 </section>
 
 <section id="view-more" hidden>
-  <main>
-    <div class="panel">
-      <h2>小テスト・授業内テスト</h2>
-      <ul class="plain">
-        <li><b>11/30(月) Scramble 第16回（時制・受動態・助動詞）</b>英語の授業内</li>
-        <li><b>11/30(月) 地理総合 第4回小テスト</b>アングロアメリカ・ラテンアメリカの地形・国・都市から20問。11/27→<em class="hl">11/30の公共の授業内</em>に変更</li>
-        <li><b>12月3週目 古典探究 文法・句形テスト第6回</b>古文:助詞／漢文:用字②(5〜9)。授業内10分</li>
-      </ul>
-    </div>
-
-    <div class="panel">
-      <h2>週末課題・長期のもの</h2>
-      <ul class="plain">
-        <li><b>古典探究 週末課題（学習ノート＋目標設定シート）</b>12/14・12/21・1/12・1/18・1/25・2/1・2/8・3/8・3/17</li>
-        <li><b>論表Ⅱ ロイロ</b>7件とも12/8(火)8:30で一区切り。試験直しは考査後にWORKBOOK・FINAL DRAFTで提出</li>
-      </ul>
-    </div>
-
-    <div class="panel">
-      <h2>締切が過ぎたもの（参考）</h2>
-      <ul class="plain">
-        <li><b>2保健③「食品の安全性と健康」提出プリント</b>11/27 18:43 締切 — 締切時点で未提出（クラス全員未提出のまま）。今から出せるかは担当の先生に確認</li>
-        <li><b>総合探究 志望理由書・自己PRプレテスト</b>11/26 総探の授業時 — 提出状況は未確認</li>
-        <li><b>長文精構 Part 1-7</b>11/24 8:30 締切</li>
-      </ul>
-    </div>
-
-    <div class="panel">
-      <h2>この画面について</h2>
-      <p class="meta">
-        最終確認: 2026/11/29 16:30 時点のロイロノートと Google Classroom の表示。<br>
-        チェックはこの端末のブラウザに自動保存されます（通信なしで動きます）。<br>
-        提出状況は変わることがあるので、出す前にロイロの提出箱で最終確認を。<br>
-        個人情報（氏名・番号・メール）は載せていません。
-      </p>
-      <div style="display:flex;gap:10px;margin-top:12px">
-        <button class="btn danger" id="reset">チェックをすべて外す</button>
-      </div>
-    </div>
-  </main>
+  <main id="more"></main>
 </section>
 
-<nav class="tabbar" role="tablist">
+<nav class="tabbar" role="tablist" aria-label="画面">
   <button role="tab" data-tab="timeline" aria-selected="true">
     <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h7"/><circle cx="19" cy="17" r="3"/></svg>
     提出物
@@ -317,10 +494,31 @@
     時間割
   </button>
   <button role="tab" data-tab="more" aria-selected="false">
-    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.6v.2"/></svg>
+    <svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg>
     参考
   </button>
 </nav>
+
+<div class="scrim" id="scrim" hidden></div>
+
+<section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" data-g="otr" hidden>
+  <div class="grip"></div>
+  <div class="sh-head">
+    <div class="sh-meta" id="sh-meta"></div>
+    <h2 id="sheet-title"></h2>
+    <button class="x" id="sheet-x" aria-label="閉じる">✕</button>
+  </div>
+  <div class="sh-body" id="sh-body"></div>
+</section>
+
+<div class="lb" id="lb" hidden>
+  <div class="lb-bar">
+    <button id="lb-size" aria-pressed="false">拡大</button>
+    <span class="t" id="lb-t"></span>
+    <button id="lb-x" aria-label="閉じる">✕</button>
+  </div>
+  <div class="lb-scroll" id="lb-scroll"><img id="lb-img" alt=""></div>
+</div>
 
 <script>
 (function(){
@@ -328,157 +526,186 @@
 
   var STORE_KEY = "exam-checklist-2026-2b-v1";
 
-  /* ---------- データ ---------- */
+  /* ================= 配布資料（Classroomの紙） ================= */
+  var SHEETS = {
+    kokugo:       {file:"sheets/kokugo.webp",      title:"国語科 範囲のおしらせ", sub:"文学国語・古典探究", src:"10.後期第Ⅱ中間考査（国語）.pdf"},
+    suugaku:      {file:"sheets/suugaku.webp",     title:"数学 範囲", sub:"数Ⅱ・数B(Ⅲ)・数C", src:"20.後期第Ⅱ中間考査（数学）.pdf"},
+    eigo:         {file:"sheets/eigo.webp",        title:"英語 試験範囲", sub:"英コミュⅡ（上段）・論表Ⅱ（下段）", src:"30.後期第Ⅱ中間考査（英語）.pdf"},
+    kagaku:       {file:"sheets/kagaku.webp",      title:"化学前半 範囲と提出課題", sub:"問題集ノートの範囲・提出場所", src:"40.後期第Ⅱ中間考査(理系　化学前半).pdf"},
+    butsuri:      {file:"sheets/butsuri.webp",     title:"理系物理基礎 範囲と提出", sub:"授業プリント・リードα", src:"41.後期第Ⅱ中間考査(理系　物理基礎).pdf"},
+    chiri:        {file:"sheets/chiri.webp",       title:"地理総合 範囲・課題", sub:"振り返りフォームは12/20まで", src:"52.後期第Ⅱ中間考査(地理総合).pdf"},
+    koukyou:      {file:"sheets/koukyou.webp",     title:"公共 範囲と提出物", sub:"11/24版（訂正はClassroomで）", src:"53.後期第Ⅱ中間考査（公共）.pdf"},
+    hoken:        {file:"sheets/hoken.webp",       title:"保健 範囲と提出物", sub:"訂正版（11/25）", src:"60.後期第Ⅱ中間考査（保健）訂正版.pdf"},
+    jikoku:       {file:"sheets/jikoku.webp",      title:"考査時間割（教室掲示）", sub:"全学年・時程つき", src:"後期第Ⅱ中間考査　時間割.pdf"},
+    kobunWeekend: {file:"sheets/kobun-weekend.webp", title:"古典探究 週末課題の流れ", sub:"目標設定シートと実施予定", src:"古典探究課題について　自走.pdf"},
+    kobunTest:    {file:"sheets/kobun-test.webp",  title:"古典探究 文法・句形テスト予定", sub:"修正版（11/24）", src:"古典探究中テストについて　訂.pdf"},
+    koukyouOld:   {file:"sheets/koukyou-old.webp", title:"公共 11/5版の提出物一覧", sub:"旧版・p123を含む", src:"(生徒用)2026年後期第２中間まで.pdf"}
+  };
+
+  /* ================= 提出物 ================= */
   var DAYS = [
-    {date:"2026-11-30", label:"11/30", wd:"月", rel:"明日",
-     note:"<b>小テスト</b> Scramble第16回（時制・受動態・助動詞）／地理総合 第4回（公共の授業内）。ロイロの締切が授業の時限ごとに細かく切られています。"},
+    {date:"2026-11-30", label:"11/30", wd:"月", note:"<b>小テスト</b> Scramble第16回（時制・受動態・助動詞）／地理総合 第4回（公共の授業内）。ロイロの締切が時限ごとに細かく切られています。"},
     {date:"2026-12-01", label:"12/1", wd:"火", note:null},
     {date:"2026-12-02", label:"12/2", wd:"水", note:"物理基礎の<b>テスト前最後の授業</b>。ファイル提出はこの日。"},
-    {date:"2026-12-03", label:"12/3", wd:"木", exam:true,
-     note:"<b>考査1日目</b> 英コミュⅡ⑦（2-6）→ 数学C（2-6）→ 物理基礎(理)（2-1）。英語の提出物一式を持参。"},
-    {date:"2026-12-04", label:"12/4", wd:"金", exam:true,
-     note:"<b>考査2日目</b> 公共⑦（2-6）→ 2保健③（2-7）→ 3限は履修なし（待機: C棟2階 学習室）。"},
-    {date:"2026-12-07", label:"12/7", wd:"月", exam:true,
-     note:"<b>考査3日目</b> 古典探究（2-3）→ 数学Ⅱ（2-6）→ 地理総合（2-2）。4限は化学の考査前日補習（希望者）。"},
-    {date:"2026-12-08", label:"12/8", wd:"火", exam:true,
-     note:"<b>考査4日目</b> 論理・表現Ⅱ（2-1）→ 化学前半（2-3）→ 3限は履修なし。化学のノートは考査の解散後すぐ。"},
-    {date:"2026-12-09", label:"12/9", wd:"水", exam:true,
-     note:"<b>考査5日目</b> 文学国語（2-2）→ 数学B（2-6）→ 3限 人権・性教育講演会。"},
+    {date:"2026-12-03", label:"12/3", wd:"木", exam:true, note:"<b>考査1日目</b> 英コミュⅡ⑦（2-6）→ 数学C（2-6）→ 物理基礎(理)（2-1）。英語の提出物一式を持参。"},
+    {date:"2026-12-04", label:"12/4", wd:"金", exam:true, note:"<b>考査2日目</b> 公共⑦（2-6）→ 2保健③（2-7）→ 3限は履修なし（待機: C棟2階 学習室）。"},
+    {date:"2026-12-07", label:"12/7", wd:"月", exam:true, note:"<b>考査3日目</b> 古典探究（2-3）→ 数学Ⅱ（2-6）→ 地理総合（2-2）。4限は化学の考査前日補習（希望者）。"},
+    {date:"2026-12-08", label:"12/8", wd:"火", exam:true, note:"<b>考査4日目</b> 論理・表現Ⅱ（2-1）→ 化学前半（2-3）→ 3限は履修なし。化学のノートは考査の解散後すぐ。"},
+    {date:"2026-12-09", label:"12/9", wd:"水", exam:true, note:"<b>考査5日目</b> 文学国語（2-2）→ 数学B（2-6）→ 3限 人権・性教育講演会。"},
     {date:"2026-12-20", label:"12/20", wd:"日", note:null}
   ];
 
   var ITEMS = [
-    /* 11/30 */
-    {id:"eng-long-part1-8", date:"2026-11-30", time:"8:30", subject:"英語", method:"loilo",
+    /* ---- 11/30 ---- */
+    {id:"eng-long-part1-8", date:"2026-11-30", time:"8:30", subject:"英語", g:"eng", method:"loilo",
      title:"長文精構 Part 1 〜 8",
      detail:["ロイロ「48回生英語2年」の提出箱へ","Part1-9は12/14 8:30、Part1-10は12/21 8:30"],
-     warn:"朝8:30締切。登校前（前日夜）に仕上げる前提で。"},
-    {id:"eng-note-l6p3", date:"2026-11-30", time:"11:39", subject:"英ComⅡ⑦", method:"loilo",
+     warn:"朝8:30締切。登校前（前日夜）に仕上げる前提で。",
+     sheets:[{k:"eigo", tip:"範囲表の「長文精構 Part1-5,7,8（4,6は範囲外）」"}]},
+    {id:"eng-note-l6p3", date:"2026-11-30", time:"11:39", subject:"英ComⅡ⑦", g:"eng", method:"loilo",
      title:"学習ノート L6 Part3",
-     detail:["ロイロ「英ComⅡ⑦」の提出箱へ"]},
-    {id:"eng-note-l7p2", date:"2026-11-30", time:"11:41", subject:"英ComⅡ⑦", method:"loilo",
+     detail:["ロイロ「英ComⅡ⑦」の提出箱へ","学習ノートの範囲は pp.50-61"],
+     sheets:[{k:"eigo", tip:"上段「英語コミュニケーションⅡ」"}]},
+    {id:"eng-note-l7p2", date:"2026-11-30", time:"11:41", subject:"英ComⅡ⑦", g:"eng", method:"loilo",
      title:"学習ノート L7 Part2",
-     detail:["ロイロ「英ComⅡ⑦」の提出箱へ"]},
-    {id:"eng-note-l6p4", date:"2026-11-30", time:"11:48", subject:"英ComⅡ⑦", method:"loilo",
+     detail:["ロイロ「英ComⅡ⑦」の提出箱へ"],
+     sheets:[{k:"eigo", tip:"上段「英語コミュニケーションⅡ」"}]},
+    {id:"eng-note-l6p4", date:"2026-11-30", time:"11:48", subject:"英ComⅡ⑦", g:"eng", method:"loilo",
      title:"学習ノート L6 part4・L7 part1",
-     detail:["1つの提出箱にまとめて"]},
-    {id:"eng-ce-u2-7", date:"2026-11-30", time:"14:02", subject:"英ComⅡ⑦", method:"loilo",
+     detail:["1つの提出箱にまとめて"],
+     sheets:[{k:"eigo", tip:"上段「英語コミュニケーションⅡ」"}]},
+    {id:"eng-ce-u2-7", date:"2026-11-30", time:"14:02", subject:"英ComⅡ⑦", g:"eng", method:"loilo",
      title:"Cutting Edge U2-7（p26〜29）",
-     detail:["解答をロイロで提出"]},
-    {id:"eng-ce-u2-6", date:"2026-11-30", time:"14:11", subject:"英ComⅡ⑦", method:"loilo",
+     detail:["解答をロイロで提出","範囲表では Unit2 Chapter6・7"],
+     sheets:[{k:"eigo", tip:"上段「Cutting Edge Green」"}]},
+    {id:"eng-ce-u2-6", date:"2026-11-30", time:"14:11", subject:"英ComⅡ⑦", g:"eng", method:"loilo",
      title:"Cutting Edge U2-6（p22〜25）",
-     detail:["解答をロイロで提出"]},
-    {id:"sci-abstract", date:"2026-11-30", time:"17:36", subject:"科学•技術（数物化）②", method:"loilo",
+     detail:["解答をロイロで提出"],
+     sheets:[{k:"eigo", tip:"上段「Cutting Edge Green」"}]},
+    {id:"sci-abstract", date:"2026-11-30", time:"17:36", subject:"科学•技術（数物化）②", g:"otr", method:"loilo",
      title:"研究要旨 PDF",
      detail:["総合探究の研究要旨をPDFにしてロイロへ","提出箱の表記は「11月30日(月)17:00まで」、実際の締切表示は17:36"],
      warn:"TimeTreeには未登録だったもの。締切が一番見落としやすい。"},
-    {id:"pe-selfeval", date:"2026-11-30", time:"要確認", subject:"2体育③", method:"other",
+    {id:"pe-selfeval", date:"2026-11-30", time:"要確認", subject:"2体育③", g:"pe", method:"other",
      title:"自己評価シート（男子バドミントン選択者）",
      detail:["Classroom（11/4）の案内は「期限11月30日（金）」","ロイロの「２体育③男子バドミントン」の提出箱は締切が11/13(金)で閉じている"],
      warn:"提出口が見つからないままです。11/30の体育の授業で先生に提出先を確認（クラス参加コード 52435）。"},
-    {id:"vote-50th", date:"2026-11-30", time:"23:59", subject:"年次", method:"other",
+    {id:"vote-50th", date:"2026-11-30", time:"23:59", subject:"年次", g:"otr", method:"other",
      title:"創立50周年 キャラクター＆ロゴ投票",
      detail:["キャラクター1作品・記念ロゴ1作品を選んで投票（1人1回）","学校アカウントでログインしてFormsから"],
      link:{href:"https://forms.gle/5fWVqCY7GgfUvScs7", text:"投票フォームを開く（11/27 再掲のフォーム）"}},
 
-    /* 12/1 */
-    {id:"eng-note-l6p2", date:"2026-12-01", time:"11:41", subject:"英ComⅡ⑦", method:"loilo",
+    /* ---- 12/1 ---- */
+    {id:"eng-note-l6p2", date:"2026-12-01", time:"11:41", subject:"英ComⅡ⑦", g:"eng", method:"loilo",
      title:"学習ノート L6 Part2",
-     detail:["ロイロ「英ComⅡ⑦」の提出箱へ"]},
+     detail:["ロイロ「英ComⅡ⑦」の提出箱へ"],
+     sheets:[{k:"eigo", tip:"上段「英語コミュニケーションⅡ」"}]},
 
-    /* 12/2 */
-    {id:"phys-file", date:"2026-12-02", time:"授業中", subject:"物理基礎(理)①", method:"paper",
+    /* ---- 12/2 ---- */
+    {id:"phys-file", date:"2026-12-02", time:"授業中", subject:"物理基礎(理)①", g:"sci", method:"paper",
      title:"授業プリント＋自学15問",
-     detail:["A4フラットファイルに指定どおりに綴じる","範囲: 円・単振動・万有引力（リードα 第8〜10章）","テスト前最後の授業中に提出"]},
+     detail:["A4フラットファイルに指定どおりに綴じる","範囲: 円・単振動・万有引力（リードα 第8〜10章）","テスト前最後の授業中に提出"],
+     sheets:[{k:"butsuri"}]},
 
-    /* 12/3 */
-    {id:"eng-set", date:"2026-12-03", time:"考査時", subject:"英ComⅡ⑦", method:"paper",
+    /* ---- 12/3 ---- */
+    {id:"eng-set", date:"2026-12-03", time:"考査時", subject:"英ComⅡ⑦", g:"eng", method:"paper",
      title:"英語 提出物一式",
-     detail:["学習ノート・語彙ノート・Advanced Exercises","Reading Core 3 第11〜14回（pp.26-33）／Keys to listeningⅡ L11〜14（pp.22-29・54-57）","提出方法は担当者の指示に従う"]},
+     detail:["学習ノート・語彙ノート・Advanced Exercises","Reading Core 3 第11〜14回（pp.26-33）／Keys to listeningⅡ L11〜14（pp.22-29・54-57）","提出方法は担当者の指示に従う"],
+     sheets:[{k:"eigo", tip:"上段の「提出物」欄がそのまま当日の持ち物"}]},
 
-    /* 12/4 */
-    {id:"pub-note", date:"2026-12-04", time:"考査当日", subject:"公共⑦", method:"paper",
+    /* ---- 12/4 ---- */
+    {id:"pub-note", date:"2026-12-04", time:"考査当日", subject:"公共⑦", g:"soc", method:"paper",
      title:"授業ノート",
-     detail:["38・39・40・41・44・47・48 の該当ページ","配布プリントも一緒に","提出方法は担当者の指示"]},
-    {id:"pub-task4", date:"2026-12-04", time:"考査当日", subject:"公共⑦", method:"paper",
+     detail:["38・39・40・41・44・47・48 の該当ページ","配布プリントも一緒に","提出方法は担当者の指示"],
+     sheets:[{k:"koukyou", tip:"「その1 授業ノート提出」のページ割り"}]},
+    {id:"pub-task4", date:"2026-12-04", time:"考査当日", subject:"公共⑦", g:"soc", method:"paper",
      title:"後期課題④（ワーク）",
      detail:["p111・114〜115・118・120・124〜127","p123は訂正で提出物から外れた（11/27）","p124〜127は範囲なので忘れずに"],
-     warn:"11/27の訂正連絡でp123が除外。以前の一覧のまま出さないように。"},
-    {id:"health-submit", date:"2026-12-04", time:"考査当日", subject:"2保健③", method:"paper",
+     warn:"11/27の訂正連絡でp123が除外。以前の一覧のまま出さないように。",
+     sheets:[{k:"koukyou", tip:"「その2 後期課題④」。p123の除外は11/27の連絡（この紙は11/24版）"}]},
+    {id:"health-submit", date:"2026-12-04", time:"考査当日", subject:"2保健③", g:"pe", method:"paper",
      title:"保健の提出物",
-     detail:["各クラスの担当者の指示を確認","11/27の「食品の安全性と健康」プリントは別件（締切済み）"]},
-    {id:"sys-control", date:"2026-12-04", time:"申込締切", subject:"年次", method:"other", info:true,
+     detail:["各クラスの担当者の指示を確認","11/27の「食品の安全性と健康」プリントは別件（締切済み）"],
+     sheets:[{k:"hoken", tip:"範囲表の末尾「各クラス担当者からの指示を確認」"}]},
+    {id:"sys-control", date:"2026-12-04", time:"申込締切", subject:"年次", g:"otr", method:"other", info:true,
      title:"システム制御講演会 申込（12/16開催）",
      detail:["12/16(水) 16:00〜17:00・A棟1階会議室","定員30名（超過時は物理基礎選択者優先）","希望するなら早めに申込"]},
 
-    /* 12/7 */
-    {id:"geo-winner", date:"2026-12-07", time:"3限終了後", subject:"地理総合②", method:"paper",
+    /* ---- 12/7 ---- */
+    {id:"geo-winner", date:"2026-12-07", time:"3限終了後", subject:"地理総合②", g:"soc", method:"paper",
      title:"ウィニングコンパス リピートノート",
-     detail:["⑤農林水産業: ポイント整理 p42・43＋前回未着手の演習問題すべて","⑥鉱工業: ポイント整理1の②＋演習問題 問2・6・7","テスト終了後に提出"]},
-    {id:"chem-course", date:"2026-12-07", time:"4限", subject:"化学前③", method:"other", info:true,
+     detail:["⑤農林水産業: ポイント整理 p42・43＋前回未着手の演習問題すべて","⑥鉱工業: ポイント整理1の②＋演習問題 問2・6・7","テスト終了後に提出"],
+     sheets:[{k:"chiri", tip:"「〇課題」の⑤⑥がそのまま提出範囲"}]},
+    {id:"chem-course", date:"2026-12-07", time:"4限", subject:"化学前③", g:"sci", method:"other", info:true,
      title:"化学 考査前日補習（希望者）",
      detail:["12/7(月) 4限 11:55〜12:45・60点目標","先着30名程度・場所は決定次第連絡","申し込むなら早めに"],
-     link:{href:"https://forms.gle/4pHgVdT7GZJgrZXo6", text:"補習の申込フォーム"}},
+     link:{href:"https://forms.gle/4pHgVdT7GZJgrZXo6", text:"補習の申込フォーム"},
+     sheets:[{k:"kagaku", tip:"補習の案内ではなく、化学前半の範囲表"}]},
 
-    /* 12/8 */
-    {id:"chem-notebook", date:"2026-12-08", time:"考査終了後すぐ", subject:"化学前③", method:"paper",
+    /* ---- 12/8 ---- */
+    {id:"chem-notebook", date:"2026-12-08", time:"考査終了後すぐ", subject:"化学前③", g:"sci", method:"paper",
      title:"問題集ノート",
      detail:["P173〜175 例題すべて／P176〜178 問題すべて（問273は除く）","P180 問283・284／P181 問286〜288","P185〜186 例題すべて／P187〜188 問題すべて","解き方と筆算の跡も残す（評価対象）"],
-     warn:"試験終了・解散後すぐ、B棟1階 化学講義室前。休み時間に取りに戻る余裕はなし。"},
-    {id:"ronpyo-loilo", date:"2026-12-08", time:"8:30", subject:"論表Ⅱ②", method:"loilo",
+     warn:"試験終了・解散後すぐ、B棟1階 化学講義室前。休み時間に取りに戻る余裕はなし。",
+     sheets:[{k:"kagaku", tip:"「2 問題集の範囲（提出課題）」"}]},
+    {id:"ronpyo-loilo", date:"2026-12-08", time:"8:30", subject:"論表Ⅱ②", g:"eng", method:"loilo",
      title:"ロイロ 7件（Ace・FINAL）",
      detail:["Ace BuildUp3／Ace7-1／Ace7-2／Ace8","FINAL6／FINAL7／FINAL8","7つとも同じ締切（12/8 8:30）"],
-     warn:"朝8:30締切。1限の論理・表現Ⅱの前までに。"},
-    {id:"ronpyo-paper", date:"2026-12-08", time:"考査後", subject:"論表Ⅱ②", method:"paper",
+     warn:"朝8:30締切。1限の論理・表現Ⅱの前までに。",
+     sheets:[{k:"eigo", tip:"下段「論理・表現Ⅱ」"}]},
+    {id:"ronpyo-paper", date:"2026-12-08", time:"考査後", subject:"論表Ⅱ②", g:"eng", method:"paper",
      title:"WORKBOOK＋FINAL DRAFT（試験直し）",
-     detail:["WORKBOOK pp.44-45・48-57（pp.46-47・58-59は範囲外）","FINAL DRAFT pp.28-39","考査の試験直しをして提出。授業メモ・ノートも併せて"]},
+     detail:["WORKBOOK pp.44-45・48-57（pp.46-47・58-59は範囲外）","FINAL DRAFT pp.28-39","考査の試験直しをして提出。授業メモ・ノートも併せて"],
+     sheets:[{k:"eigo", tip:"下段「論理・表現Ⅱ」の提出物欄"}]},
 
-    /* 12/9 */
-    {id:"mathb-note", date:"2026-12-09", time:"考査日", subject:"数学B(Ⅲ)③", method:"paper",
+    /* ---- 12/9 ---- */
+    {id:"mathb-note", date:"2026-12-09", time:"考査日", subject:"数学B(Ⅲ)③", g:"math", method:"paper",
      title:"完成ノート",
-     detail:["例題62〜65・68〜70・72〜74 の基本例題と基本練習","数学準備室前へ"]},
+     detail:["例題62〜65・68〜70・72〜74 の基本例題と基本練習","数学準備室前へ"],
+     sheets:[{k:"suugaku", tip:"「数B(Ⅲ)」のブロック"}]},
 
-    /* 12/20 */
-    {id:"geo-reflection", date:"2026-12-20", time:"23:59", subject:"地理総合②", method:"other",
+    /* ---- 12/20 ---- */
+    {id:"geo-reflection", date:"2026-12-20", time:"23:59", subject:"地理総合②", g:"soc", method:"other",
      title:"後期後半の振り返り（Googleフォーム）",
      detail:["自己評価＋学習で気になったこと・疑問","配信されたフォームから回答（文量と内容で評価）"],
-     warn:"配布プリントの記載は「2月20日(日)」だが、Classroomの案内は12/20(日)23:59。"}
+     warn:"範囲表も12/20(日)23:59。別プリントの「2月20日」は日付が合わないので12/20を優先。",
+     sheets:[{k:"chiri", tip:"「〇課題」の振り返り"}]}
   ];
 
   var SCHEDULE = [
     {date:"2026-12-03", label:"12/3", wd:"木", tag:"考査1日目",
      slots:[
-       {p:"1限", t:"英語コミュニケーションⅡ⑦", note:"筆記＋リスニング", room:"2年6組"},
-       {p:"2限", t:"数学C（数Ⅲ履修者）②", note:"前回範囲（P41・42、P63〜65 など）も出題", room:"2年6組"},
-       {p:"3限", t:"物理基礎（理系）①", note:"円・単振動・万有引力", room:"2年1組"}
+       {p:"1限", t:"英語コミュニケーションⅡ⑦", note:"筆記＋リスニング", room:"2年6組", g:"eng", sheet:"eigo", tip:"上段「英語コミュニケーションⅡ」"},
+       {p:"2限", t:"数学C（数Ⅲ履修者）②", note:"前回範囲（P41・42、P63〜65 など）も出題", room:"2年6組", g:"math", sheet:"suugaku", tip:"「数C」のブロック"},
+       {p:"3限", t:"物理基礎（理系）①", note:"円・単振動・万有引力", room:"2年1組", g:"sci", sheet:"butsuri"}
      ], foot:"当日の提出: 英語の提出物一式（学習ノート・語彙ノート・Advanced Exercises・Reading Core・Keys to listeningⅡ）"},
     {date:"2026-12-04", label:"12/4", wd:"金", tag:"考査2日目",
      slots:[
-       {p:"1限", t:"公共⑦", note:"教科書p153〜197・準拠ノート中心", room:"2年6組"},
-       {p:"2限", t:"2保健③", note:"記述問題あり・訂正版が最新", room:"2年7組"},
+       {p:"1限", t:"公共⑦", note:"教科書p153〜197・準拠ノート中心", room:"2年6組", g:"soc", sheet:"koukyou"},
+       {p:"2限", t:"2保健③", note:"記述問題あり・訂正版が最新", room:"2年7組", g:"pe", sheet:"hoken"},
        {p:"3限", t:"履修なし", note:"待機: C棟2階 学習室", room:""}
      ], foot:"当日の提出: 公共 授業ノート＋後期課題④（p123を除く）／保健の提出物"},
     {date:"2026-12-07", label:"12/7", wd:"月", tag:"考査3日目",
      slots:[
-       {p:"1限", t:"古典探究 前半2④", note:"漢文3題＋古文「光源氏誕生」（2単位・小柴垣は範囲外）", room:"2年3組"},
-       {p:"2限", t:"数学Ⅱ（数Ⅲ履修者）③", note:"教科書P195〜230・チャート209〜258", room:"2年6組"},
-       {p:"3限", t:"2地理総合②", note:"プリント⑳〜㉔・地図帳のアメリカ都市", room:"2年2組"}
+       {p:"1限", t:"古典探究 前半2④", note:"漢文3題＋古文「光源氏誕生」（2単位・小柴垣は範囲外）", room:"2年3組", g:"jp", sheet:"kokugo", tip:"下段「古典探究前半【2単位】」"},
+       {p:"2限", t:"数学Ⅱ（数Ⅲ履修者）③", note:"教科書P195〜230・チャート209〜258", room:"2年6組", g:"math", sheet:"suugaku", tip:"「数Ⅱ」のブロック"},
+       {p:"3限", t:"2地理総合②", note:"プリント⑳〜㉔・地図帳のアメリカ都市", room:"2年2組", g:"soc", sheet:"chiri"}
      ], foot:"3限終了後に地理のリピートノート提出。4限は化学の考査前日補習（希望者・11:55〜12:45）"},
     {date:"2026-12-08", label:"12/8", wd:"火", tag:"考査4日目",
      slots:[
-       {p:"1限", t:"論理・表現Ⅱ②", note:"WORKBOOK pp.44-45・48-57／FINAL DRAFT pp.28-39", room:"2年1組"},
-       {p:"2限", t:"化学前半③", note:"電池・電気分解・反応の速さ＋化学基礎の酸化還元から約20点", room:"2年3組"},
+       {p:"1限", t:"論理・表現Ⅱ②", note:"WORKBOOK pp.44-45・48-57／FINAL DRAFT pp.28-39", room:"2年1組", g:"eng", sheet:"eigo", tip:"下段「論理・表現Ⅱ」"},
+       {p:"2限", t:"化学前半③", note:"電池・電気分解・反応の速さ＋化学基礎の酸化還元から約20点", room:"2年3組", g:"sci", sheet:"kagaku"},
        {p:"3限", t:"履修なし", note:"待機: C棟2階 学習室", room:""}
      ], foot:"化学の考査が終わったら<b>解散後すぐ</b>、B棟1階 化学講義室前へ問題集ノートを提出"},
     {date:"2026-12-09", label:"12/9", wd:"水", tag:"考査5日目",
      slots:[
-       {p:"1限", t:"文学国語 前半③", note:"『こころ』P133〜156・現代文トレーニングP120〜131", room:"2年2組"},
-       {p:"2限", t:"数学B（数Ⅲ履修者）③", note:"教科書P70〜99・P106〜108の問題", room:"2年6組"},
+       {p:"1限", t:"文学国語 前半③", note:"『こころ』P133〜156・現代文トレーニングP120〜131", room:"2年2組", g:"jp", sheet:"kokugo", tip:"上段「文学国語前半」"},
+       {p:"2限", t:"数学B（数Ⅲ履修者）③", note:"教科書P70〜99・P106〜108の問題", room:"2年6組", g:"math", sheet:"suugaku", tip:"「数B(Ⅲ)」のブロック"},
        {p:"3限", t:"人権・性教育講演会", note:"考査ではない", room:"講演"}
      ], foot:"数学Bの考査日に完成ノートを数学準備室前へ"}
   ];
 
-  /* ---------- state ---------- */
+  /* ================= state ================= */
   var state = load();
   function load(){
     try{
@@ -494,8 +721,9 @@
 
   var submits = ITEMS.filter(function(i){ return !i.info; });
   var filter = "all";
+  var moreRendered = false;
 
-  /* ---------- helpers ---------- */
+  /* ================= helpers ================= */
   function esc(s){
     return String(s).replace(/[&<>"']/g, function(c){
       return ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c];
@@ -515,20 +743,52 @@
     var t = new Date(Date.now() + offset * 86400000);
     return t.toLocaleDateString("en-CA", {timeZone:"Asia/Tokyo"});
   }
+  function fmtDate(d){
+    var p = d.split("-");
+    return parseInt(p[1],10) + "/" + parseInt(p[2],10);
+  }
+  var WD = ["日","月","火","水","木","金","土"];
+  function wdOf(d){
+    return WD[new Date(d + "T12:00:00+09:00").getDay()];
+  }
+  function sheetList(item){
+    return (item.sheets || []).map(function(s){
+      return typeof s === "string" ? {k:s} : s;
+    }).filter(function(s){ return SHEETS[s.k]; });
+  }
+  var docIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg>';
 
-  /* ---------- progress ---------- */
+  /* ================= progress ================= */
   function updateProgress(){
     var total = submits.length;
     var done = submits.filter(function(i){ return !!state.done[i.id]; }).length;
-    document.getElementById("pc").textContent = done;
-    document.getElementById("pt").textContent = total;
-    document.getElementById("pbar").style.width = (total ? (done/total*100) : 0) + "%";
     var todo = total - done;
+    document.getElementById("pc2").textContent = done;
+    document.getElementById("pt2").textContent = total;
+    document.getElementById("pz").textContent = todo;
+    var ring = document.getElementById("ringv");
+    var C = 2 * Math.PI * 27;
+    ring.setAttribute("stroke-dasharray", C.toFixed(1));
+    ring.setAttribute("stroke-dashoffset", (C * (1 - (total ? done / total : 0))).toFixed(1));
+    ring.style.stroke = (total && done === total) ? "var(--ok)" : "var(--accent)";
     document.getElementById("n-all").textContent = "(" + total + ")";
     document.getElementById("n-todo").textContent = "(" + todo + ")";
+    document.getElementById("n-sheets").textContent = "(" + ITEMS.filter(function(i){ return sheetList(i).length; }).length + ")";
+
+    var el = document.getElementById("days-left");
+    if(el){
+      var today = new Date(new Date().toLocaleString("en-US", {timeZone:"Asia/Tokyo"}));
+      var day0 = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+      var start = new Date(2026, 11, 3);
+      var end = new Date(2026, 11, 9, 23, 59);
+      var d = Math.round((start - day0) / 86400000);
+      if(day0 < start) el.textContent = "考査まで あと " + d + "日";
+      else if(day0 <= end) el.textContent = "考査期間中";
+      else el.textContent = "考査は終了";
+    }
   }
 
-  /* ---------- next due ---------- */
+  /* ================= next due ================= */
   function renderNext(){
     var now = new Date();
     var upcoming = submits.map(function(i){
@@ -536,7 +796,8 @@
     }).filter(function(x){ return x.at && x.at > now; }).sort(function(a,b){ return a.at - b.at; });
     var el = document.getElementById("next");
     if(!upcoming.length){
-      el.innerHTML = '<div class="dot"></div><div><div class="lbl">次の締切</div>' +
+      el.setAttribute("data-g","otr");
+      el.innerHTML = '<div class="txt"><div class="lbl">次の締切</div>' +
         '<div class="nm">予定された締切はすべて過ぎています</div>' +
         '<div class="tm">時間割タブで考査の日程を確認してください</div></div>';
       return;
@@ -545,25 +806,55 @@
     var ms = top.at - now;
     var h = Math.floor(ms/3600000), m = Math.round((ms%3600000)/60000);
     var left = h >= 24 ? (Math.floor(h/24) + "日" + (h%24) + "時間") : (h + "時間" + m + "分");
-    el.innerHTML = '<div class="dot"></div><div>' +
+    el.setAttribute("data-g", top.item.g || "otr");
+    el.innerHTML = '<div class="txt">' +
       '<div class="lbl">次の締切</div>' +
       '<div class="nm">' + esc(top.item.title) + '</div>' +
-      '<div class="tm">' + esc(fmtDate(top.item.date)) + " " + esc(top.item.time) + " ・ " + esc(top.item.subject) + " ・ あと " + left + '</div>' +
-      '</div>';
-  }
-  function fmtDate(d){
-    var p = d.split("-");
-    return parseInt(p[1],10) + "/" + parseInt(p[2],10);
+      '<div class="tm">' + esc(fmtDate(top.item.date)) + "（" + wdOf(top.item.date) + "） " + esc(top.item.time) + " ・ " + esc(top.item.subject) + '</div>' +
+      '</div><div class="countdown">あと ' + left + '</div>';
   }
 
-  /* ---------- timeline ---------- */
+  /* ================= timeline ================= */
   function matches(item){
     if(filter === "all") return true;
     if(filter === "todo") return !item.info && !state.done[item.id];
+    if(filter === "sheets") return sheetList(item).length > 0;
     if(filter === "loilo") return item.method === "loilo";
     if(filter === "paper") return item.method === "paper";
     if(filter === "other") return item.method === "other";
     return true;
+  }
+
+  function cardHTML(item, now){
+    var done = !!state.done[item.id];
+    var at = isoOf(item) || endOfDay(item.date);
+    var overdue = at < now;
+    var sheets = sheetList(item);
+    var classes = "card" + (item.info ? " no-check" : "") + (done ? " done" : "");
+    var h = '<article class="' + classes + '" data-g="' + esc(item.g || "otr") + '" data-id="' + esc(item.id) + '">';
+    if(!item.info){
+      h += '<div class="tick"><input type="checkbox" ' + (done ? "checked" : "") +
+           ' aria-label="' + esc(item.title) + 'を提出済みにする" data-check="' + esc(item.id) + '"></div>';
+    }
+    h += '<div class="body">';
+    h += '<div class="row1">';
+    h += '<span class="subj"><i></i>' + esc(item.subject) + '</span>';
+    h += '<span class="meth">' + esc(methodLabel(item.method)) + '</span>';
+    if(done) h += '<span class="badge-done">提出済み</span>';
+    else if(overdue) h += '<span class="badge-closed">締切終了</span>';
+    h += '<span class="time">' + esc(item.time) + '</span>';
+    h += '</div>';
+    h += '<h3>' + esc(item.title) + '</h3>';
+    if(item.detail && item.detail.length){
+      h += '<p class="lead">' + esc(item.detail[0]) + (item.detail.length > 1 ? ' ほか' + (item.detail.length - 1) + '件' : '') + '</p>';
+    }
+    if(item.warn) h += '<div class="warn"><b>注意</b> ' + esc(item.warn) + '</div>';
+    if(item.link) h += '<a class="link" href="' + esc(item.link.href) + '" target="_blank" rel="noopener">' + esc(item.link.text) + ' →</a>';
+    h += '<div class="acts"><button class="opener" data-open="' + esc(item.id) + '">' + docIcon +
+         (sheets.length ? '範囲・資料を見る' : '詳細を見る') +
+         (sheets.length ? '<span class="cnt">' + sheets.length + '</span>' : '') + '</button></div>';
+    h += '</div></article>';
+    return h;
   }
 
   function renderTimeline(){
@@ -576,42 +867,16 @@
       var items = ITEMS.filter(function(i){ return i.date === day.date && matches(i); });
       if(!items.length) return;
       shown += items.length;
-      var d = endOfDay(day.date);
-      var past = d < now;
-      var rel = day.date === dayKey(0) ? "今日" : day.date === dayKey(1) ? "明日" : null;
+      var past = endOfDay(day.date) < now;
+      var rel = day.date === dayKey(0) ? ["今日",""] : day.date === dayKey(1) ? ["明日","soon"] : null;
       html += '<section class="day">';
-      html += '<div class="day-h"><span class="d">' + day.label + '</span><span class="w">(' + day.wd + ')</span>';
-      if(rel && !day.exam) html += '<span class="rel">' + rel + '</span>';
-      if(day.exam) html += '<span class="rel past">考査</span>';
-      html += '</div>';
+      html += '<div class="day-h"><span class="d">' + day.label + '</span><span class="w">（' + day.wd + '）</span>';
+      if(day.exam) html += '<span class="rel exam">考査</span>';
+      else if(rel) html += '<span class="rel ' + rel[1] + '">' + rel[0] + '</span>';
+      else if(past) html += '<span class="rel exam">終了</span>';
+      html += '<span class="rule"></span></div>';
       if(day.note) html += '<div class="day-note">' + day.note + '</div>';
-
-      items.forEach(function(item){
-        var done = !!state.done[item.id];
-        var at = isoOf(item) || endOfDay(item.date);
-        var overdue = at < now;
-        var classes = "card" + (item.info ? " info no-check" : "") + (done ? " done" : "");
-        html += '<article class="' + classes + '" data-id="' + esc(item.id) + '">';
-        if(!item.info){
-          html += '<div class="tick"><input type="checkbox" ' + (done ? "checked" : "") +
-                  ' aria-label="' + esc(item.title) + 'を提出済みにする" data-check="' + esc(item.id) + '"></div>';
-        }
-        html += '<div class="body">';
-        html += '<div class="row1">';
-        html += '<span class="pill">' + esc(item.subject) + '</span>';
-        html += '<span class="pill method">' + esc(methodLabel(item.method)) + '</span>';
-        if(done) html += '<span class="pill done-badge">提出済み</span>';
-        if(overdue && !done) html += '<span class="pill closed">締切終了</span>';
-        html += '<span class="time">' + esc(item.time) + '</span>';
-        html += '</div>';
-        html += '<h3>' + esc(item.title) + '</h3>';
-        if(item.detail && item.detail.length){
-          html += '<ul class="detail">' + item.detail.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join("") + '</ul>';
-        }
-        if(item.warn) html += '<div class="warn"><b>注意</b> ' + esc(item.warn) + '</div>';
-        if(item.link) html += '<a class="link" href="' + esc(item.link.href) + '" target="_blank" rel="noopener">' + esc(item.link.text) + ' →</a>';
-        html += '</div></article>';
-      });
+      items.forEach(function(item){ html += cardHTML(item, now); });
       html += '</section>';
     });
 
@@ -621,103 +886,324 @@
     host.innerHTML = html;
   }
 
-  /* ---------- schedule ---------- */
+  /* ================= schedule ================= */
   function renderSchedule(){
     var host = document.getElementById("schedule");
     var html = "";
+    var lastDate = null;
     SCHEDULE.forEach(function(day){
       html += '<section class="sched-day">';
-      html += '<div class="hd"><span class="d">' + day.label + '</span><span class="w">(' + day.wd + ')</span><span class="badge">' + day.tag + '</span></div>';
+      html += '<div class="hd"><span class="d">' + day.label + '</span><span class="w">（' + day.wd + '）</span><span class="tag">' + day.tag + '</span></div>';
       day.slots.forEach(function(s){
         var empty = !s.room;
-        html += '<div class="slot' + (empty ? " empty-slot" : "") + '">';
+        var g = s.g || "otr";
+        html += '<div class="slot' + (empty ? " empty-slot" : "") + '" data-g="' + g + '">';
         html += '<div class="p">' + esc(s.p) + '</div>';
-        html += '<div class="s">' + esc(s.t) + (s.note ? '<small>' + esc(s.note) + '</small>' : '') + '</div>';
-        html += '<div class="r' + (empty ? " wait" : "") + '">' + (empty ? "待機" : esc(s.room)) + '</div>';        html += '</div>';
+        html += '<div class="s">';
+        html += '<div class="tt">' + (empty ? "" : "<i></i>") + esc(s.t) + '</div>';
+        if(s.note) html += '<div class="nn">' + esc(s.note) + '</div>';
+        if(s.sheet && SHEETS[s.sheet]) html += '<button class="plink" data-slot="' + esc(day.date) + "|" + esc(s.p) + '">' + docIcon + '範囲の紙</button>';
+        html += '</div>';
+        html += '<div class="r' + (empty ? " wait" : "") + '">' + (empty ? "待機" : esc(s.room)) + '</div>';
+        html += '</div>';
       });
       if(day.foot) html += '<div class="sched-foot">' + day.foot + '</div>';
       html += '</section>';
     });
 
-    html += '<div class="times"><h2>考査日の時程</h2><div class="grid">' +
+    html += '<div class="times" data-g="otr"><h2>考査日の時程</h2><div class="grid">' +
       '<div>予鈴</div><div><b>8:35</b></div>' +
       '<div>1校時</div><div><b>8:40〜9:30</b></div>' +
       '<div>2校時</div><div><b>9:45〜10:35</b></div>' +
       '<div>3校時</div><div><b>10:50〜11:40</b></div>' +
       '<div>4校時</div><div><b>11:55〜12:45</b></div>' +
       '<div>待機教室</div><div><b>C棟2階 学習室</b></div>' +
-      '</div></div>';
+      '</div>' +
+      '<button class="opener" data-lb="jikoku"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg>教室掲示の時間割を見る</button>' +
+      '</div>';
 
     host.innerHTML = html;
   }
 
-  /* ---------- events ---------- */
-  document.addEventListener("change", function(e){
-    var t = e.target;
-    if(t && t.matches('input[type=checkbox][data-check]')){
-      var id = t.getAttribute("data-check");
-      if(t.checked) state.done[id] = true; else delete state.done[id];
-      save();
-      updateProgress();
-      var card = t.closest(".card");
-      if(card){ card.classList.toggle("done", t.checked); }
-      var badge = card && card.querySelector(".done-badge");
-      var closed = card && card.querySelector(".pill.closed");
-      if(card){
-        if(t.checked){
-          if(!badge){
-            var p = document.createElement("span");
-            p.className = "pill done-badge";
-            p.textContent = "提出済み";
-            card.querySelector(".row1").insertBefore(p, card.querySelector(".time"));
-          }
-          if(closed) closed.remove();
-        }else{
-          if(badge) badge.remove();
+  /* ================= 参考 ================= */
+  var SHEET_ORDER = ["kokugo","suugaku","eigo","kagaku","butsuri","chiri","koukyou","hoken","jikoku","kobunWeekend","kobunTest","koukyouOld"];
+  var SHEET_G = {kokugo:"jp", suugaku:"math", eigo:"eng", kagaku:"sci", butsuri:"sci", chiri:"soc",
+                 koukyou:"soc", hoken:"pe", jikoku:"otr", kobunWeekend:"jp", kobunTest:"jp", koukyouOld:"soc"};
+
+  function renderMore(){
+    var host = document.getElementById("more");
+    if(host.dataset.done) return;
+    var list = SHEET_ORDER.map(function(k){
+      var s = SHEETS[k];
+      return '<li><button data-lb="' + k + '" data-g="' + (SHEET_G[k] || "otr") + '">' +
+        '<img src="' + SHEETS[k].file + '" alt="" loading="lazy">' +
+        '<span class="tx"><b>' + esc(s.title) + '</b><em>' + esc(s.sub) + '</em></span>' +
+        '<span class="go">開く</span></button></li>';
+    }).join("");
+
+    var html = "";
+    html += '<div class="panel"><h2>配布資料（Classroomの紙）<span class="n">' + SHEET_ORDER.length + '</span></h2>' +
+      '<p class="meta" style="margin-bottom:10px">11/25にClassroomへ上がった範囲表と、各教科の課題プリント。タップでそのまま読めます。</p>' +
+      '<ul class="slist">' + list + '</ul>' +
+      '<p class="meta" style="margin-top:11px">紙の資料がないもの: 体育の自己評価シート（Classroom 11/4の案内のみ）、総合探究の研究要旨、創立50周年の投票。提出先は各案内か先生に確認。</p></div>';
+
+    html += '<div class="panel"><h2>小テスト・授業内テスト</h2><ul class="plain">' +
+      '<li><b>11/30(月) Scramble 第16回（時制・受動態・助動詞）</b>英語の授業内</li>' +
+      '<li><b>11/30(月) 地理総合 第4回小テスト</b>アングロアメリカ・ラテンアメリカの地形・国・都市から20問。11/27→<em class="hl">11/30の公共の授業内</em>に変更</li>' +
+      '<li><b>12月3週目 古典探究 文法・句形テスト第6回</b>古文:助詞／漢文:用字②(5〜9)。授業内10分<br><button class="plink" data-lb="kobunTest" data-g="jp" style="margin-top:7px">' + docIcon + '文法・句形テストの予定表</button></li>' +
+      '</ul></div>';
+
+    html += '<div class="panel"><h2>週末課題・長期のもの</h2><ul class="plain">' +
+      '<li><b>古典探究 週末課題（学習ノート＋目標設定シート）</b>12/14・12/21・1/12・1/18・1/25・2/1・2/8・3/8・3/17<br><button class="plink" data-lb="kobunWeekend" data-g="jp" style="margin-top:7px">' + docIcon + '週末課題の流れ</button></li>' +
+      '<li><b>論表Ⅱ ロイロ</b>7件とも12/8(火)8:30で一区切り。試験直しは考査後にWORKBOOK・FINAL DRAFTで提出</li>' +
+      '</ul></div>';
+
+    html += '<div class="panel"><h2>締切が過ぎたもの（参考）</h2><ul class="plain">' +
+      '<li><b>2保健③「食品の安全性と健康」提出プリント</b>11/27 18:43 締切 — 締切時点で未提出（クラス全員未提出のまま）。今から出せるかは担当の先生に確認</li>' +
+      '<li><b>総合探究 志望理由書・自己PRプレテスト</b>11/26 総探の授業時 — 提出状況は未確認</li>' +
+      '<li><b>長文精構 Part 1-7</b>11/24 8:30 締切</li>' +
+      '</ul></div>';
+
+    html += '<div class="panel"><h2>この画面について</h2><p class="meta">' +
+      '最終確認: 2026/11/29 16:30 時点のロイロノートと Google Classroom の表示。<br>' +
+      '資料の画像は、Classroomに添付されていたPDF（11/25「２年次 後期第Ⅱ中間考査 範囲」ほか）を1ページずつ画像にしたものです。<br>' +
+      'チェックはこの端末のブラウザに自動保存されます（通信なしで動きます）。<br>' +
+      '提出状況は変わることがあるので、出す前にロイロの提出箱で最終確認を。<br>' +
+      '個人情報（氏名・番号・メール）は載せていません。</p>' +
+      '<div style="display:flex;gap:10px;margin-top:13px"><button class="btn danger" id="reset">チェックをすべて外す</button></div></div>';
+
+    host.innerHTML = html;
+    host.dataset.done = "1";
+    moreRendered = true;
+  }
+
+  /* ================= sheet modal ================= */
+  var sheetEl = document.getElementById("sheet");
+  var scrim = document.getElementById("scrim");
+  var shBody = document.getElementById("sh-body");
+  var shMeta = document.getElementById("sh-meta");
+  var shTitle = document.getElementById("sheet-title");
+  var sheetOpen = false;
+
+  function openSheet(p){
+    sheetEl.setAttribute("data-g", p.g || "otr");
+    shMeta.innerHTML = '<span class="subj"><i></i>' + esc(p.badge) + '</span>' +
+      '<span>' + esc(p.meta.join(" ・ ")) + '</span>';
+    shTitle.textContent = p.title;
+
+    var h = "";
+    if(p.bullets && p.bullets.length){
+      h += '<div class="sh-sec"><h3>範囲・注意点</h3><ul class="bul">' +
+        p.bullets.map(function(b){ return "<li>" + esc(b) + "</li>"; }).join("") + '</ul>';
+      if(p.warn) h += '<div class="warn"><b>注意</b> ' + esc(p.warn) + '</div>';
+      h += '</div>';
+    }
+    if(p.sheets && p.sheets.length){
+      h += '<div class="sh-sec"><h3>Classroomの資料<span class="n">' + p.sheets.length + '枚</span></h3>';
+      p.sheets.forEach(function(s){
+        var meta = SHEETS[s.k];
+        var file = sheetFile(s.k);
+        h += '<figure class="shot">' +
+          '<button class="shot-btn" data-lb="' + esc(s.k) + '" aria-label="' + esc(meta.title) + 'を拡大して読む">' +
+          '<img src="' + file + '" alt="' + esc(meta.title) + '" loading="eager" decoding="async">' +
+          '<span class="zoomhint"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M16 16l4 4M11 8.5v5M8.5 11h5"/></svg>タップで拡大</span>' +
+          '</button>' +
+          '<figcaption><b>' + esc(meta.title) + '</b>' + esc(s.tip || meta.sub) + '<br>原本: ' + esc(meta.src) + '</figcaption>' +
+          '</figure>';
+      });
+      h += '</div>';
+    }
+    if(!p.bullets && !p.sheets){
+      h += '<div class="sh-sec"><p class="meta">この項目に追加の資料はありません。</p></div>';
+    }
+    shBody.innerHTML = h;
+
+    Array.prototype.forEach.call(shBody.querySelectorAll("img"), function(img){
+      img.addEventListener("error", function(){
+        var fig = img.closest(".shot");
+        if(fig) fig.classList.add("failed");
+      });
+    });
+
+    document.body.classList.add("locked");
+    scrim.hidden = false;
+    sheetEl.hidden = false;
+    requestAnimationFrame(function(){
+      scrim.classList.add("on");
+      sheetEl.classList.add("on");
+      shBody.scrollTop = 0;
+    });
+    sheetOpen = true;
+    setTimeout(function(){ document.getElementById("sheet-x").focus({preventScroll:true}); }, 60);
+  }
+
+  function closeSheet(){
+    if(!sheetOpen) return;
+    sheetOpen = false;
+    scrim.classList.remove("on");
+    sheetEl.classList.remove("on");
+    setTimeout(function(){
+      scrim.hidden = true;
+      sheetEl.hidden = true;
+      if(lb.hidden) document.body.classList.remove("locked");
+    }, 260);
+  }
+
+  function sheetFile(k){
+    return (SHEETS[k] && SHEETS[k].file) || "";
+  }
+
+  function payloadFromItem(item){
+    return {
+      g: item.g || "otr",
+      badge: item.subject,
+      title: item.title,
+      meta: [fmtDate(item.date) + "（" + wdOf(item.date) + "） " + item.time, methodLabel(item.method)],
+      bullets: item.detail || [],
+      warn: item.warn,
+      sheets: sheetList(item)
+    };
+  }
+
+  function payloadFromSlot(dayDate, p){
+    for(var i=0;i<SCHEDULE.length;i++){
+      var d = SCHEDULE[i];
+      if(d.date !== dayDate) continue;
+      for(var j=0;j<d.slots.length;j++){
+        var s = d.slots[j];
+        if(s.p !== p) continue;
+        var bullets = [];
+        if(s.note) bullets.push(s.note);
+        bullets.push("教室: " + s.room + "（" + d.tag + "）");
+        return {
+          g: s.g || "otr",
+          badge: d.label + "（" + d.wd + "）" + s.p,
+          title: s.t,
+          meta: [d.tag, "教室 " + s.room],
+          bullets: bullets,
+          sheets: s.sheet && SHEETS[s.sheet] ? [{k:s.sheet, tip:s.tip}] : []
+        };
+      }
+    }
+    return null;
+  }
+
+  /* ================= lightbox ================= */
+  var lb = document.getElementById("lb");
+  var lbImg = document.getElementById("lb-img");
+  var lbT = document.getElementById("lb-t");
+  var lbSize = document.getElementById("lb-size");
+
+  function openLB(k){
+    var s = SHEETS[k];
+    if(!s) return;
+    lbImg.src = sheetFile(k);
+    lbImg.alt = s.title;
+    lbImg.classList.remove("big");
+    lbSize.setAttribute("aria-pressed","false");
+    lbSize.textContent = "拡大";
+    lbT.textContent = s.title;
+    lb.hidden = false;
+    document.body.classList.add("locked");
+    document.getElementById("lb-scroll").scrollTop = 0;
+    document.getElementById("lb-x").focus({preventScroll:true});
+  }
+  function closeLB(){
+    lb.hidden = true;
+    lbImg.removeAttribute("src");
+    if(!sheetOpen) document.body.classList.remove("locked");
+  }
+
+  /* ================= events ================= */
+  function bind(){
+    document.addEventListener("change", function(e){
+      var t = e.target;
+      if(t && t.matches('input[type=checkbox][data-check]')){
+        var id = t.getAttribute("data-check");
+        if(t.checked) state.done[id] = true; else delete state.done[id];
+        save();
+        updateProgress();
+        var card = t.closest(".card");
+        if(card) card.classList.toggle("done", t.checked);
+        if(filter === "todo") renderTimeline();
+      }
+    });
+
+    document.addEventListener("click", function(e){
+      var openBtn = e.target.closest("[data-open]");
+      if(openBtn){
+        var item = ITEMS.filter(function(i){ return i.id === openBtn.getAttribute("data-open"); })[0];
+        if(item) openSheet(payloadFromItem(item));
+        return;
+      }
+      var slotBtn = e.target.closest("[data-slot]");
+      if(slotBtn){
+        var parts = slotBtn.getAttribute("data-slot").split("|");
+        var p = payloadFromSlot(parts[0], parts[1]);
+        if(p) openSheet(p);
+        return;
+      }
+      var lbBtn = e.target.closest("[data-lb]");
+      if(lbBtn){ openLB(lbBtn.getAttribute("data-lb")); return; }
+
+      var chip = e.target.closest(".chip");
+      if(chip){
+        filter = chip.getAttribute("data-f");
+        Array.prototype.forEach.call(document.querySelectorAll(".chip"), function(c){
+          c.setAttribute("aria-pressed", c === chip ? "true" : "false");
+        });
+        renderTimeline();
+        return;
+      }
+
+      var tab = e.target.closest("button[data-tab]");
+      if(tab){
+        var name = tab.getAttribute("data-tab");
+        Array.prototype.forEach.call(document.querySelectorAll("button[data-tab]"), function(x){
+          x.setAttribute("aria-selected", x === tab ? "true" : "false");
+        });
+        document.getElementById("view-timeline").hidden = name !== "timeline";
+        document.getElementById("view-schedule").hidden = name !== "schedule";
+        document.getElementById("view-more").hidden = name !== "more";
+        if(name === "more") renderMore();
+        window.scrollTo(0,0);
+        return;
+      }
+
+      if(e.target.closest("#reset")){
+        if(confirm("チェックをすべて外します。よろしいですか？")){
+          state.done = {};
+          save();
+          updateProgress();
+          renderTimeline();
         }
       }
-      if(filter === "todo") renderTimeline();
-    }
-  });
-
-  document.getElementById("filters").addEventListener("click", function(e){
-    var b = e.target.closest(".chip");
-    if(!b) return;
-    filter = b.getAttribute("data-f");
-    Array.prototype.forEach.call(this.querySelectorAll(".chip"), function(c){
-      c.setAttribute("aria-pressed", c === b ? "true" : "false");
     });
-    renderTimeline();
-  });
 
-  document.querySelector(".tabbar").addEventListener("click", function(e){
-    var b = e.target.closest("button[data-tab]");
-    if(!b) return;
-    var tab = b.getAttribute("data-tab");
-    Array.prototype.forEach.call(this.querySelectorAll("button[data-tab]"), function(x){
-      x.setAttribute("aria-selected", x === b ? "true" : "false");
+    document.getElementById("sheet-x").addEventListener("click", closeSheet);
+    scrim.addEventListener("click", closeSheet);
+    document.getElementById("lb-x").addEventListener("click", closeLB);
+    lbSize.addEventListener("click", function(){
+      var big = lbImg.classList.toggle("big");
+      lbSize.setAttribute("aria-pressed", big ? "true" : "false");
+      lbSize.textContent = big ? "全体" : "拡大";
     });
-    document.getElementById("view-timeline").hidden = tab !== "timeline";
-    document.getElementById("view-schedule").hidden = tab !== "schedule";
-    document.getElementById("view-more").hidden = tab !== "more";
-    window.scrollTo(0,0);
-  });
 
-  document.getElementById("reset").addEventListener("click", function(){
-    if(confirm("チェックをすべて外します。よろしいですか？")){
-      state.done = {};
-      save();
-      updateProgress();
-      renderTimeline();
-    }
-  });
+    document.addEventListener("keydown", function(e){
+      if(e.key === "Escape"){
+        if(!lb.hidden) closeLB();
+        else if(sheetOpen) closeSheet();
+      }
+    });
+  }
 
-  /* ---------- init ---------- */
+  /* ================= init ================= */
   updateProgress();
   renderNext();
   renderTimeline();
   renderSchedule();
-  setInterval(renderNext, 60000);
+  bind();
+  setInterval(function(){ renderNext(); }, 60000);
 })();
 </script>
 </body>
