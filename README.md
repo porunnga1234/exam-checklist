@@ -39,7 +39,7 @@ Apple 純正アプリ（リマインダー・カレンダー・設定）に寄�
 ## 検証と撮り直し
 ```
 LD_LIBRARY_PATH=/workspace/scratch/chlibs/usr/lib/x86_64-linux-gnu TMPDIR=/workspace/scratch \
-  FONTCONFIG_FILE=/workspace/scratch/fonts.conf python3 tools/test_site.py
+  FONTCONFIG_FILE=tools/fonts.conf python3 tools/test_site.py
 ```
 チェック保存（localStorage `exam-checklist-2026-2b-v1` に保存→再読込後も保持）、絞り込み件数、行タップの詳細シート、提出物19件ぶんの資料画像の読み込み、時間割タブ、参考タブ、ライト／ダークの横スクロールなし、コンソールエラー0・外部リクエスト0 を確認し、上の png を撮り直します（`external_requests` が空であることも検査）。
 
@@ -84,5 +84,5 @@ GitHub Pages：https://porunnga1234.github.io/exam-checklist/
 
 ## 更新のしかた
 - `tools/make_sheets.py` … `downloads/` のPDFから `sheets/*.webp` を作り直す（PyMuPDF＋Pillow。A4→幅1240px・WebP品質82）
-- `tools/test_site.py` … フォルダをローカル配信して 390×844 で検証・スクリーンショット撮影（PlaywrightのChromium。`LD_LIBRARY_PATH` にChromium用ライブラリ、`TMPDIR` に十分な空きのある場所を指定して実行。この環境は fontconfig の既定設定が無く欧文がセリフに落ちるので、`FONTCONFIG_FILE=/workspace/scratch/fonts.conf` を付けると撮影が端末の見た目に近づく）
+- `tools/test_site.py` … フォルダをローカル配信して 390×844 で検証・スクリーンショット撮影（PlaywrightのChromium。`LD_LIBRARY_PATH` にChromium用ライブラリ、`TMPDIR` に十分な空きのある場所を指定して実行。この環境は fontconfig の既定設定が無く欧文がセリフに落ちるので、`FONTCONFIG_FILE=tools/fonts.conf` を付けると撮影が端末の見た目に近づく（tools/fonts.conf は撮影用の fontconfig。欧文がセリフに落ちるのを防ぐだけで、ページ自体は端末の SF Pro / Hiragino で表示される））
 - 反映：`study/exam-checklist/` の `index.html`・`README.md`・`*.png`・`sheets/` を `build/exam-checklist-deploy/` にコピーして commit → push
