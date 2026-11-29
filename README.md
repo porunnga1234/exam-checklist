@@ -60,3 +60,8 @@
 ## 公開
 GitHub Pages：https://porunnga1234.github.io/exam-checklist/
 `build/exam-checklist-deploy/` が push 用のコピー（`index.html` と `sheets/` を同じ構成で置く）。
+
+## 更新のしかた
+- `tools/make_sheets.py` … `downloads/` のPDFから `sheets/*.webp` を作り直す（PyMuPDF＋Pillow。A4→幅1240px・WebP品質82）
+- `tools/test_site.py` … フォルダをローカル配信して 390×844 で検証・スクリーンショット撮影（PlaywrightのChromium。`LD_LIBRARY_PATH` にChromium用ライブラリ、`TMPDIR` に十分な空きのある場所を指定して実行）
+- 反映：`study/exam-checklist/` の `index.html`・`README.md`・`*.png`・`sheets/` を `build/exam-checklist-deploy/` にコピーして commit → push
